@@ -11,6 +11,14 @@ Paste links, add them to a queue, choose a quality, and click **Download all**.
 3. In **Tools & updates**, click **Install / update everything**. Alternatively, TuneHarbor will offer to install a required tool when you queue a link.
 4. In **Download**, paste a link and press **Enter**. Add more links, choose a downloader and quality, then click **Download all**.
 
+## 🖥️📸 Screenshots
+
+<img width="777" height="577" alt="TH1" src="https://github.com/user-attachments/assets/600c2e22-319e-4c09-a86c-6a9d4f49e946" />
+
+<img width="867" height="851" alt="TH2" src="https://github.com/user-attachments/assets/3219c1eb-a3d6-4d7c-95da-70c4bd11fed7" />
+
+<img width="875" height="684" alt="TH3" src="https://github.com/user-attachments/assets/372a43cf-278f-486c-9f12-be298d2cfe47" />
+
 ## 📁 Folder layout
 
 The whole folder can be moved. TuneHarbor keeps its files together:
