@@ -1,67 +1,76 @@
-## TUNEHARBOR
-==========
-One window for your music downloaders. Paste links, put them in a queue, pick
-a quality, press "Download all".
+# 🎵 TuneHarbor
 
-## HOW TO START
-1. Install Python 3.10+ from python.org if you don't have it
-   (tick "Add python.exe to PATH" in the installer).
-2. Double-click "Start TuneHarbor.bat". The first start takes about a minute
-   (it sets up a private "runtime" folder). After that it opens straight away.
-3. Open the "Tools & updates" tab and press "Install / update everything".
-   (If you skip this, TuneHarbor offers to install whatever a queued link needs.)
-4. Download tab: paste a link, press Enter, repeat. "Download all" runs the queue.
+**One window for all your music downloaders.**
 
-You can move the whole folder anywhere; everything stays inside it:
+TuneHarbor is a Windows desktop application that brings multiple music downloaders together in one convenient interface.
 
-  TuneHarbor\
-    Start TuneHarbor.bat
-    downloads\            default save folder (change it in the app)
-    tools\                one sub-folder per downloader (see below)
-    runtime\              TuneHarbor's own Python (created on first start)
-    settings.json         theme, save folder, options
+Paste links, add them to a queue, choose your preferred audio quality, and click **Download all**.
 
-## WHICH DOWNLOADER HANDLES WHAT
-  YouTube      yt-dlp
-  SoundCloud   scdl  (or yt-dlp / musicdl - choose in the Downloader box)
-  Spotify      spotDL  (audio is matched from YouTube Music)
-  Tidal        tidal-dl  (first use: Tools tab > select it > "Open console (log in)")
-  Bandcamp     yt-dlp  (or BandcampDownloader, which opens its own window)
-  Deezer       Deemix Remastered - opens its window (no command line exists)
-  Qobuz        QobuzDownloaderX - opens its window (no command line exists)
-  Apple Music  Apple Music Downloader (needs its "wrapper" running; see its README)
-  Audius       musicdl (experimental)
-For the three "opens app" tools TuneHarbor copies your queued links to the
-clipboard and starts the app; paste them there and choose quality/folder in it.
+No need to manage multiple command-line tools or switch between different applications.
 
-## QUALITY
-The Quality box only lists what the chosen downloader really supports:
-  scdl      whatever SoundCloud serves (about 128 kbps; 256 kbps AAC with Go+;
-            or the uploader's original file), plus Opus / MP3-only / FLAC-of-original
-  yt-dlp    best original, MP3 320/256/192/128, M4A, Opus, FLAC, WAV, and video
-  spotDL    MP3 (auto/320/256/192/128), M4A, Opus, FLAC, WAV - but the source is
-            about 128 kbps, so higher settings only re-encode
-  tidal-dl  Normal / High / HiFi / Master
-  Apple     ALAC (192/96/48/44.1 kHz), Atmos, AAC, AAC-LC
-"FLAC"/"WAV" from a lossy source is just a bigger file, not better sound.
+---
 
-## UPDATING OR SWAPPING A DOWNLOADER
- - Tools & updates > "Check for updates" compares each tool with its newest
-   release. "Install / update" downloads it into its folder. The old copy goes
-   to tools\<name>\previous so you can roll back.
- - To swap by hand: delete/replace the files in tools\<name>\ (for example drop a
-   new yt-dlp.exe in tools\yt-dlp\). TuneHarbor finds the program by file name.
-   Tools installed with pip (scdl, spotDL, tidal-dl, musicdl) live in a "venv"
-   sub-folder; to swap one, delete that venv folder and press Install.
- - Each folder has a tool.json. If a project renames its release files, edit
-   "asset_regex" there. For musicdl, "clients" maps each service to its client name.
+## 🚀 Getting Started
 
-## GOOD TO KNOW
- - musicdl is installed from its GitHub master branch (newer than PyPI); it is
-   marked experimental because its link support varies by source.
- - The tidal-dl project's own page now points Windows users elsewhere; if it stops
-   working with Tidal, swap it for a newer tool the same way.
- - Cookies / tokens (Settings tab) are optional: browser cookies for yt-dlp,
-   a SoundCloud auth token for scdl.
- - TuneHarbor only launches the downloaders; use them for content you have the
-   right to download, with your own accounts, and follow each service's terms.
+### 1. Install Python
+
+Install **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/).
+
+> [!IMPORTANT]
+> During installation, make sure to check **"Add python.exe to PATH"**.
+
+### 2. Launch TuneHarbor
+
+Double-click:
+
+`Start TuneHarbor.bat`
+
+On the first launch, TuneHarbor automatically creates a private Python environment inside its `runtime` folder.
+
+The initial setup takes approximately one minute. Subsequent launches are much faster.
+
+### 3. Install the Downloaders
+
+1. Open the **Tools & updates** tab.
+2. Click **Install / update everything**.
+3. TuneHarbor will download and configure the supported downloader tools.
+
+> [!TIP]
+> You can skip this step if you prefer. TuneHarbor will offer to install the required downloader when you add a link that needs it.
+
+### 4. Download Music
+
+1. Open the **Download** tab.
+2. Paste a music link.
+3. Press **Enter** to add it to the queue.
+4. Repeat for additional links.
+5. Select your preferred downloader and audio quality.
+6. Click **Download all**.
+
+TuneHarbor will process the queued downloads.
+
+---
+
+## 📁 Portable Installation
+
+TuneHarbor keeps its runtime, settings, downloaded tools, and music files within its own directory.
+
+You can move the entire folder to another location without reinstalling everything.
+
+### Folder Structure
+
+```text
+TuneHarbor/
+│
+├── Start TuneHarbor.bat
+│
+├── downloads/
+│   └── Default music download location
+│
+├── tools/
+│   └── Individual downloader installations
+│
+├── runtime/
+│   └── Private Python environment
+│
+└── settings.
