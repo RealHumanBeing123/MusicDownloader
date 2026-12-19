@@ -3,7 +3,7 @@
 One window for your music downloaders. Paste links, put them in a queue, pick
 a quality, press "Download all".
 
-$$ HOW TO START
+## HOW TO START
 1. Install Python 3.10+ from python.org if you don't have it
    (tick "Add python.exe to PATH" in the installer).
 2. Double-click "Start TuneHarbor.bat". The first start takes about a minute
