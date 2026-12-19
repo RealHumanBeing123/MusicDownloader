@@ -1,9 +1,9 @@
-TUNEHARBOR
+## TUNEHARBOR
 ==========
 One window for your music downloaders. Paste links, put them in a queue, pick
 a quality, press "Download all".
 
-HOW TO START
+$$ HOW TO START
 1. Install Python 3.10+ from python.org if you don't have it
    (tick "Add python.exe to PATH" in the installer).
 2. Double-click "Start TuneHarbor.bat". The first start takes about a minute
@@ -21,7 +21,7 @@ You can move the whole folder anywhere; everything stays inside it:
     runtime\              TuneHarbor's own Python (created on first start)
     settings.json         theme, save folder, options
 
-WHICH DOWNLOADER HANDLES WHAT
+## WHICH DOWNLOADER HANDLES WHAT
   YouTube      yt-dlp
   SoundCloud   scdl  (or yt-dlp / musicdl - choose in the Downloader box)
   Spotify      spotDL  (audio is matched from YouTube Music)
@@ -34,7 +34,7 @@ WHICH DOWNLOADER HANDLES WHAT
 For the three "opens app" tools TuneHarbor copies your queued links to the
 clipboard and starts the app; paste them there and choose quality/folder in it.
 
-QUALITY
+## QUALITY
 The Quality box only lists what the chosen downloader really supports:
   scdl      whatever SoundCloud serves (about 128 kbps; 256 kbps AAC with Go+;
             or the uploader's original file), plus Opus / MP3-only / FLAC-of-original
@@ -45,7 +45,7 @@ The Quality box only lists what the chosen downloader really supports:
   Apple     ALAC (192/96/48/44.1 kHz), Atmos, AAC, AAC-LC
 "FLAC"/"WAV" from a lossy source is just a bigger file, not better sound.
 
-UPDATING OR SWAPPING A DOWNLOADER
+## UPDATING OR SWAPPING A DOWNLOADER
  - Tools & updates > "Check for updates" compares each tool with its newest
    release. "Install / update" downloads it into its folder. The old copy goes
    to tools\<name>\previous so you can roll back.
@@ -56,7 +56,7 @@ UPDATING OR SWAPPING A DOWNLOADER
  - Each folder has a tool.json. If a project renames its release files, edit
    "asset_regex" there. For musicdl, "clients" maps each service to its client name.
 
-GOOD TO KNOW
+## GOOD TO KNOW
  - musicdl is installed from its GitHub master branch (newer than PyPI); it is
    marked experimental because its link support varies by source.
  - The tidal-dl project's own page now points Windows users elsewhere; if it stops
