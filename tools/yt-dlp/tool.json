@@ -1,0 +1,11 @@
+{
+  "name": "yt-dlp",
+  "used_for": "YouTube, Bandcamp, SoundCloud (alternative)",
+  "repo": "yt-dlp/yt-dlp",
+  "kind": "exe",
+  "exe_patterns": [
+    "yt-dlp.exe",
+    "yt-dlp"
+  ],
+  "asset_regex": "^yt-dlp\\.exe$"
+}

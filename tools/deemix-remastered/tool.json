@@ -1,0 +1,11 @@
+{
+  "name": "Deemix Remastered",
+  "used_for": "Deezer (opens the app; it has no command line)",
+  "repo": "DRAZY/deemix-remastered",
+  "kind": "gui",
+  "exe_patterns": [
+    "*deemix*.exe"
+  ],
+  "asset_regex": "(?i)portable.*\\.exe$",
+  "avoid_regex": "(?i)arm64"
+}

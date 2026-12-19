@@ -1,0 +1,15 @@
+{
+  "name": "scdl",
+  "used_for": "SoundCloud",
+  "repo": "scdl-org/scdl",
+  "kind": "pip",
+  "pip_name": "scdl",
+  "pip_spec": "scdl",
+  "scripts": [
+    "scdl"
+  ],
+  "exe_patterns": [
+    "scdl.exe",
+    "scdl"
+  ]
+}

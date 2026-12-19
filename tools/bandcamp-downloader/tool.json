@@ -1,0 +1,11 @@
+{
+  "name": "BandcampDownloader",
+  "used_for": "Bandcamp (opens the app; yt-dlp is the automatic option)",
+  "repo": "Otiel/BandcampDownloader",
+  "kind": "gui",
+  "exe_patterns": [
+    "BandcampDownloader.exe",
+    "*bandcamp*.exe"
+  ],
+  "asset_regex": "(?i)^(?!.*(setup|install)).*\\.zip$"
+}

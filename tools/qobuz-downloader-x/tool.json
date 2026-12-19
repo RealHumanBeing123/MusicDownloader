@@ -1,0 +1,11 @@
+{
+  "name": "QobuzDownloaderX",
+  "used_for": "Qobuz (opens the app; it has no command line)",
+  "repo": "ImAiiR/QobuzDownloaderX",
+  "kind": "gui",
+  "exe_patterns": [
+    "QobuzDownloaderX*.exe",
+    "*qobuz*.exe"
+  ],
+  "asset_regex": "(?i)^(?!.*(setup|install)).*\\.zip$"
+}

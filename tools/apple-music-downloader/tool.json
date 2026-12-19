@@ -1,0 +1,13 @@
+{
+  "name": "Apple Music Downloader",
+  "used_for": "Apple Music (needs its 'wrapper' running)",
+  "repo": "zhaarey/apple-music-downloader",
+  "kind": "exe",
+  "exe_patterns": [
+    "amdl_windows_amd64.exe",
+    "amdl*.exe",
+    "apple-music-downloader*.exe"
+  ],
+  "asset_regex": "^amdl_windows_amd64\\.exe$",
+  "note": "Run it once to create config.yaml, set lite-server (and media-user-token) there."
+}

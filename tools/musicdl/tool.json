@@ -1,0 +1,27 @@
+{
+  "name": "musicdl",
+  "used_for": "Audius and extra sources (experimental)",
+  "repo": "CharlesPikachu/musicdl",
+  "kind": "pip",
+  "pip_name": "musicdl",
+  "pip_spec": "https://github.com/CharlesPikachu/musicdl/archive/refs/heads/master.zip",
+  "track": "commit",
+  "branch": "master",
+  "scripts": [
+    "musicdl"
+  ],
+  "exe_patterns": [
+    "musicdl.exe",
+    "musicdl"
+  ],
+  "clients": {
+    "soundcloud": "SoundCloudMusicClient",
+    "spotify": "SpotifyMusicClient",
+    "deezer": "DeezerMusicClient",
+    "tidal": "TIDALMusicClient",
+    "qobuz": "QobuzMusicClient",
+    "apple": "AppleMusicClient",
+    "audius": "AudiusMusicClient"
+  },
+  "note": "Installed from the project's master branch (newer than PyPI). Client names can be edited in tools/musicdl/tool.json."
+}

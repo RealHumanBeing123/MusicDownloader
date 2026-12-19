@@ -1,0 +1,11 @@
+{
+  "name": "FFmpeg",
+  "used_for": "Converting audio (needed by yt-dlp, scdl, spotDL)",
+  "repo": "yt-dlp/FFmpeg-Builds",
+  "kind": "ffmpeg",
+  "exe_patterns": [
+    "ffmpeg.exe",
+    "ffmpeg"
+  ],
+  "asset_regex": "^ffmpeg-master-latest-win64-gpl\\.zip$"
+}

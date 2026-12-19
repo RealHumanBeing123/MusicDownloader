@@ -1,0 +1,16 @@
+{
+  "name": "tidal-dl",
+  "used_for": "Tidal",
+  "repo": "yaronzz/Tidal-Media-Downloader",
+  "kind": "pip",
+  "pip_name": "tidal-dl",
+  "pip_spec": "tidal-dl",
+  "scripts": [
+    "tidal-dl"
+  ],
+  "exe_patterns": [
+    "tidal-dl.exe",
+    "tidal-dl"
+  ],
+  "note": "First use needs a Tidal login: use 'Open console' on the Tools tab."
+}

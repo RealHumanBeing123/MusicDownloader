@@ -1,0 +1,15 @@
+{
+  "name": "spotDL",
+  "used_for": "Spotify (matches audio from YouTube Music)",
+  "repo": "spotdl/spotify-downloader",
+  "kind": "pip",
+  "pip_name": "spotdl",
+  "pip_spec": "spotdl",
+  "scripts": [
+    "spotdl"
+  ],
+  "exe_patterns": [
+    "spotdl.exe",
+    "spotdl"
+  ]
+}
