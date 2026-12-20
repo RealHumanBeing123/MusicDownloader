@@ -3,7 +3,8 @@
 **One window for your music downloaders.**
 
 Paste links, add them to a queue, choose a quality, and click **Download all**. 
-This project also required fixing some of the existing downloaders, but not all are seamlessly integrated into the UI due to certain limitations. However, there's no need for a CLI with any of these so only what's contained within the UI is what you need (sometimes a login like for deezer).
+
+This project also required fixing some of the existing downloaders, but not all are seamlessly integrated into the UI due to certain limitations. However, there's no need for a CLI with any of these so only what's contained within the UI is what you need (sometimes a login like for deezer). Some of the integrated downloaders allow for downloading things outside of what I've listed, so the actual supported website list is longer than you'd think.
 
 ## 🚀 Getting started
 
@@ -37,15 +38,15 @@ TuneHarbor/
 
 | Service | Downloader | Notes |
 |---|---|---|
-| YouTube | yt-dlp | Audio and video |
-| SoundCloud | scdl | Or use yt-dlp / musicdl via the Downloader box |
-| Spotify | spotDL | Matches audio from YouTube Music |
-| Tidal | tidal-dl | First use: **Tools & updates → tidal-dl → Open console (log in)** |
-| Bandcamp | yt-dlp | Or BandcampDownloader, which opens its own window |
-| Deezer | Deemix Remastered | Opens its own window, login required |
-| Qobuz | QobuzDownloaderX | Opens its own window, login required |
-| Apple Music | Apple Music Downloader | Requires its wrapper to be running; see its README |
-| Audius | musicdl | Experimental using my fork |
+| YouTube | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Audio and video |
+| SoundCloud | [scdl](https://github.com/imthaghost/scdl) | Or use yt-dlp / musicdl via the Downloader box |
+| Spotify | [spotDL](https://github.com/spotdl/spotify-downloader) | Matches audio from YouTube Music |
+| Tidal | [tidal-dl](https://github.com/yaronzz/tidal-media-downloader) | First use: **Tools & updates → tidal-dl → Open console (log in)** |
+| Bandcamp | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Or BandcampDownloader, which opens its own window |
+| Deezer | [Deemix Remastered](https://github.com/DRAZY/deemix-remastered) | Opens its own window, login required |
+| Qobuz | [QobuzDownloaderX](https://github.com/ImAiiR/QobuzDownloaderX) | Opens its own window, login required |
+| Apple Music | [Apple Music Downloader](https://github.com/zhaarey/apple-music-downloader) | Requires its wrapper to be running; see its README |
+| Audius | [musicdl](https://github.com/CharlesPikachu/musicdl) | Experimental using my own fork |
 
 For **Deemix Remastered**, **QobuzDownloaderX**, and **BandcampDownloader**, TuneHarbor copies queued links to your clipboard and launches the application. Paste the links there and select quality and save folder in that application.
 
