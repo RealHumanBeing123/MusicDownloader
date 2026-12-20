@@ -2,7 +2,7 @@
 
 **One window for your music downloaders.**
 
-Paste links, add them to a queue, choose a quality, and click **Download all**.
+Paste links, add them to a queue, choose a quality, and click **Download all**. This project also required fixing some of the existing downloaders, but not all are seamlessly integrated into the UI like the bandcamp one that still opens as an external client.
 
 ## 🚀 Getting started
 
@@ -41,10 +41,10 @@ TuneHarbor/
 | Spotify | spotDL | Matches audio from YouTube Music |
 | Tidal | tidal-dl | First use: **Tools & updates → tidal-dl → Open console (log in)** |
 | Bandcamp | yt-dlp | Or BandcampDownloader, which opens its own window |
-| Deezer | Deemix Remastered | Opens its own window; no command-line interface |
-| Qobuz | QobuzDownloaderX | Opens its own window; no command-line interface |
+| Deezer | Deemix Remastered | Opens its own window; CLI |
+| Qobuz | QobuzDownloaderX | Opens its own window; no CLI |
 | Apple Music | Apple Music Downloader | Requires its wrapper to be running; see its README |
-| Audius | musicdl | Experimental |
+| Audius | musicdl | Experimental using my fork |
 
 For **Deemix Remastered**, **QobuzDownloaderX**, and **BandcampDownloader**, TuneHarbor copies queued links to your clipboard and launches the application. Paste the links there and select quality and save folder in that application.
 
