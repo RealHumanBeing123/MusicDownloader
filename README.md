@@ -41,7 +41,7 @@ TuneHarbor/
 | YouTube | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Audio and video |
 | YouTube Music | [gytmdl](https://github.com/glomatico/gytmdl) | Tags, square covers and lyrics; 128 kbps free, 256 kbps needs Premium plus a `cookies.txt` in `tools/gytmdl` (or use yt-dlp) |
 | Mixcloud, Audiomack, JioSaavn, Jamendo, Bilibili, HearThis.at, BandLab, ReverbNation, Zing MP3, Ximalaya | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Free content only |
-| NetEase, QQ Music, Kugou, Kuwo, JOOX, ccMixter | musicdl (your fork) | Playlist links only; free content only, no VIP accounts |
+| NetEase, QQ Music, Kugou, Kuwo, JOOX, ccMixter | [musicdl (my fork)](https://github.com/RealHumanBeing123/musicDLfork) | Playlist links only; free content only, no VIP accounts |
 | SoundCloud | [scdl](https://github.com/imthaghost/scdl) | Or use yt-dlp / musicdl via the Downloader box |
 | Spotify | [spotDL](https://github.com/spotdl/spotify-downloader) | Matches audio from YouTube Music |
 | Tidal | [tidal-dl](https://github.com/yaronzz/tidal-media-downloader) | First use: **Tools & updates → tidal-dl → Open console (log in)** |
