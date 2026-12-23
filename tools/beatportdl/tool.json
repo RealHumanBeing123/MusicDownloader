@@ -1,0 +1,14 @@
+{
+  "name": "BeatportDL",
+  "used_for": "Beatport and Beatsource (needs a Beatport/Beatsource streaming plan)",
+  "repo": "unspok3n/beatportdl",
+  "kind": "exe",
+  "exe_patterns": [
+    "beatportdl*windows*amd64*.exe",
+    "beatportdl*windows*.exe",
+    "beatportdl*.exe"
+  ],
+  "asset_regex": "(?i)beatportdl.*windows.*(amd64|x64|x86_64)",
+  "avoid_regex": "(?i)\\.(sha256|sig|txt|md5)$|arm",
+  "note": "Needs a Beatport (or Beatsource) streaming plan; FLAC needs the Professional plan. Log in once: select BeatportDL and press 'Open console (log in / set up)', answer the questions it asks (username, password, folder, quality) and close the window. You type the password into BeatportDL itself; TuneHarbor never sees it. BeatportDL keeps it in its own config file in this tool's folder."
+}

@@ -157,6 +157,20 @@ DEFAULT_TOOLS: dict[str, dict] = {
                 "one-time setup first: select lucidadl and press 'Open console (set up)'. "
                 "It can break when lucida.to changes; updating the tool usually fixes it.",
     },
+    "beatportdl": {
+        "name": "BeatportDL",
+        "used_for": "Beatport and Beatsource (needs a Beatport/Beatsource streaming plan)",
+        "repo": "unspok3n/beatportdl",
+        "kind": "exe",
+        "exe_patterns": ["beatportdl*windows*amd64*.exe", "beatportdl*windows*.exe", "beatportdl*.exe"],
+        "asset_regex": r"(?i)beatportdl.*windows.*(amd64|x64|x86_64)",
+        "avoid_regex": r"(?i)\.(sha256|sig|txt|md5)$|arm",
+        "note": "Needs a Beatport (or Beatsource) streaming plan; FLAC needs the Professional plan. "
+                "Log in once: select BeatportDL and press 'Open console (log in / set up)', answer "
+                "the questions it asks (username, password, folder, quality) and close the window. "
+                "You type the password into BeatportDL itself; TuneHarbor never sees it. BeatportDL "
+                "keeps it in its own config file in this tool's folder.",
+    },
     "recordpool-dl": {
         "name": "Record pool downloader",
         "used_for": "BPM Supreme, DJCity, Beatjunkies (your RecordPoolDLfork; uses Microsoft Edge)",
@@ -344,6 +358,7 @@ SERVICES: dict[str, Service] = {s.id: s for s in [
     Service("apple", "Apple Music", ("music.apple.com", "itunes.apple.com"),
             ("hiro", "apple-music-downloader", "musicdl")),
     Service("amazon", "Amazon Music", ("music.amazon.*",), ("lucidadl",)),
+    Service("beatport", "Beatport / Beatsource", ("beatport.com", "beatsource.com"), ("beatportdl",)),
     Service("bpmsupreme", "BPM Supreme", ("bpmsupreme.com",), ("recordpool-dl",)),
     Service("djcity", "DJCity", ("djcity.com",), ("recordpool-dl",)),
     Service("beatjunkies", "Beatjunkies", ("beatjunkies.com",), ("recordpool-dl",)),
@@ -361,6 +376,7 @@ ENGINE_LABELS = {
     "bandcamp-downloader": "BandcampDownloader (opens app)",
     "qobuz-downloader-x": "QobuzDownloaderX (opens app)",
     "lucidadl": "lucidadl",
+    "beatportdl": "BeatportDL",
     "recordpool-dl": "Record pool downloader (Edge)",
 }
 GUI_ENGINES = {"deemix-remastered", "bandcamp-downloader", "qobuz-downloader-x"}
@@ -470,6 +486,13 @@ def qualities_for(engine: str, service: str) -> list[Q]:
     if engine == "recordpool-dl":
         return [("pages-1", "This page only"), ("pages-2", "2 pages"), ("pages-3", "3 pages"),
                 ("pages-5", "5 pages"), ("pages-10", "10 pages")]
+    if engine == "beatportdl":
+        return [
+            ("lossless", "Lossless – FLAC 44.1 kHz (Professional plan)"),
+            ("high", "AAC 256 kbps (Professional plan)"),
+            ("medium", "AAC 128 kbps (Advanced plan)"),
+            ("medium-hls", "AAC 128 kbps, HLS (Essential plan; needs ffmpeg)"),
+        ]
     if engine == "lucidadl":
         return [
             ("original", "Best available – original file (usually FLAC)"),
@@ -520,6 +543,10 @@ def quality_note(engine: str, service: str) -> str:
                     "one-time setup first (Tools tab → lucidadl → Open console (set up)). What you "
                     "get depends on what that service currently offers, and it can break when "
                     "lucida.to changes.",
+        "beatportdl": "Needs a Beatport or Beatsource streaming plan; what you can pick depends on "
+                      "the plan (FLAC and 256 kbps need Professional). Log in once (Tools tab → "
+                      "BeatportDL → Open console (log in / set up)). Works with track, release, "
+                      "playlist, chart, label and artist links.",
         "recordpool-dl": "Opens Microsoft Edge with its own profile (so you log in once) and downloads "
                          "the files on the record pool list page you paste (a filtered list, new "
                          "releases...). The quality box is how many pages to go through; the file "
@@ -707,6 +734,16 @@ def build_plan(item: Item, st: dict, tools: dict[str, dict], out_dir: str) -> Pl
              "--quality", qid]
         return Plan(a, str(state.parent), env)
 
+    if e == "beatportdl":
+        cfg = beatportdl_config(tool)
+        if cfg is None or not beatportdl_logged_in(tool):
+            raise ToolError("BeatportDL isn't set up yet: Tools tab → select BeatportDL → "
+                            "'Open console (log in / set up)', answer its questions, then close the window.")
+        beatportdl_apply_settings(cfg, out_dir, qid)
+        if qid == "medium-hls" and not ff:
+            raise ToolError("This quality needs ffmpeg (Tools tab → ffmpeg → Install).")
+        return Plan([str(exe), url], str(exe.parent), env)
+
     if e == "recordpool-dl":
         prof = bpm_profile_dir(tool)
         if not prof.exists():
@@ -788,6 +825,43 @@ def _patch_amdl_config(tool_dir: Path, out_dir: str) -> None:
 
 
 # --------------------------------------------------------------------------
+# BeatportDL (Beatport / Beatsource)
+
+def beatportdl_config(tool: dict) -> Optional[Path]:
+    """beatportdl-config.yml, which BeatportDL writes next to itself on its first run."""
+    exe = find_executable(tool)
+    folders = [exe.parent] if exe else []
+    folders.append(Path(tool["dir"]))
+    for d in folders:
+        f = d / "beatportdl-config.yml"
+        if f.exists():
+            return f
+    return None
+
+
+def beatportdl_logged_in(tool: dict) -> bool:
+    """True once BeatportDL has a login token saved (it is created after a good login)."""
+    cfg = beatportdl_config(tool)
+    return bool(cfg and (cfg.parent / "beatportdl-credentials.json").exists())
+
+
+def beatportdl_apply_settings(cfg: Path, out_dir: str, quality: str) -> None:
+    """Change only 'downloads_directory' and 'quality' in BeatportDL's config.
+    Every other line (including the login) is left exactly as it is."""
+    text = cfg.read_text(encoding="utf-8")
+
+    def setting(key: str, value: str, txt: str) -> str:
+        line = f"{key}: '{value}'"                       # single quotes: no escaping of backslashes
+        pat = re.compile(r"(?m)^" + re.escape(key) + r"\s*:.*$")
+        if pat.search(txt):
+            return pat.sub(lambda m: line, txt, count=1)
+        return txt.rstrip("\n") + "\n" + line + "\n"
+
+    new = setting("quality", quality, setting("downloads_directory", out_dir.replace("'", "''"), text))
+    if new != text:
+        cfg.write_text(new, encoding="utf-8")
+
+
 # lucidadl (Amazon Music)
 # --------------------------------------------------------------------------
 def lucida_kind(url: str) -> str:

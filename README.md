@@ -47,6 +47,7 @@ TuneHarbor/
 | Qobuz | [QobuzDownloaderX](https://github.com/ImAiiR/QobuzDownloaderX) | Opens its own window, login required |
 | Apple Music | [Hiro](https://github.com/SyngUp/Hiro) | Standalone, no wrapper needed; one-time sign-in via **Open console (log in / set up)**. [Apple Music Downloader](https://github.com/zhaarey/apple-music-downloader) is still available (needs its own wrapper) |
 | Amazon Music | [lucidadl](https://github.com/Jude-A/lucidadl) | No Amazon login (works through lucida.to); one-time setup via **Open console (log in / set up)** |
+| Beatport, Beatsource | [BeatportDL](https://github.com/unspok3n/beatportdl) | Needs a Beatport/Beatsource streaming plan; log in once via **Open console (log in / set up)** (FLAC needs Professional) |
 | BPM Supreme, DJCity, Beatjunkies | [RecordPoolDLfork](https://github.com/RealHumanBeing123/RecordPoolDLfork) | My fork of recordpool-dl; uses Microsoft Edge with its own profile; needs your own subscriptions and a one-time login (**Open console (log in / set up)**) |
 | Audius | [musicdl](https://github.com/RealHumanBeing123/musicDLfork) | Experimental; always installed from my own fork (checked after install) |
 
@@ -65,6 +66,7 @@ The **Quality** box lists only settings supported by the selected downloader.
 | Apple Music (Hiro) | ALAC, Hi-Res, Atmos, AC-3, AAC, Automatic |
 | Apple Music Downloader | ALAC 192/96/48/44.1 kHz, Atmos, AAC, AAC-LC |
 | lucidadl (Amazon) | Original (usually FLAC), FLAC, MP3 320/256/192, M4A, Opus, WAV |
+| BeatportDL | FLAC 44.1 kHz, AAC 256, AAC 128, AAC 128 HLS (depends on your plan) |
 | Record pools | Number of pages to download; the pool chooses the file format |
 
 > [!IMPORTANT]

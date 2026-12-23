@@ -1,6 +1,6 @@
 {
   "name": "Apple Music Downloader",
-  "used_for": "Apple Music (needs its 'wrapper' running)",
+  "used_for": "Apple Music (alternative; needs its separate 'wrapper')",
   "repo": "zhaarey/apple-music-downloader",
   "kind": "exe",
   "exe_patterns": [
@@ -9,5 +9,5 @@
     "apple-music-downloader*.exe"
   ],
   "asset_regex": "^amdl_windows_amd64\\.exe$",
-  "note": "Run it once to create config.yaml, set lite-server (and media-user-token) there."
+  "note": "Needs the project's own 'wrapper' running (a separate tool, not Hiro). Hiro is the easier Apple Music option. Run once to create config.yaml."
 }

@@ -35,6 +35,8 @@ WHICH DOWNLOADER HANDLES WHAT
   BPM Supreme, DJCity, Beatjunkies
                Record pool downloader (your RecordPoolDLfork; uses Microsoft Edge)
   Amazon Music lucidadl (automatic; no Amazon login, but a one-time "set up" step)
+  Beatport, Beatsource
+               BeatportDL (needs a Beatport/Beatsource streaming plan; one-time log in)
 For the three "opens app" tools TuneHarbor copies your queued links to the
 clipboard and starts the app; paste them there and choose quality/folder in it.
 
@@ -48,6 +50,7 @@ The Quality box only lists what the chosen downloader really supports:
   tidal-dl  Normal / High / HiFi / Master
   lucidadl  best original (usually FLAC), FLAC, MP3 320/256/192, M4A 256, Opus, WAV
             (what you actually get depends on what the service offers through lucida.to)
+  BeatportDL FLAC 44.1 kHz, AAC 256, AAC 128 (and AAC 128 HLS); what works depends on your plan
   Hiro      ALAC lossless, Hi-Res lossless, Dolby Atmos, AC-3, AAC, Automatic
   Apple Music Downloader   ALAC (192/96/48/44.1 kHz), Atmos, AAC, AAC-LC
 "FLAC"/"WAV" from a lossy source is just a bigger file, not better sound.
@@ -87,6 +90,21 @@ AMAZON MUSIC WITH LUCIDADL
  Its settings are kept inside tools\lucidadl\data. Because it depends on a third-party
  site, it can stop working when that site changes; "Check for updates" and Install again
  usually fixes it. A browser window may briefly open if the site asks for a check.
+
+BEATPORT AND BEATSOURCE WITH BEATPORTDL
+ BeatportDL (github.com/unspok3n/beatportdl) downloads from your own Beatport or
+ Beatsource streaming plan. FLAC and AAC 256 need the Professional plan, AAC 128 needs
+ Advanced, and the "HLS" option works with Essential and needs ffmpeg.
+ 1. Tools & updates > select BeatportDL > "Install / update selected".
+ 2. Press "Open console (log in / set up)". It asks for your username, password,
+    a download folder and a quality. Answer, then close the window. TuneHarbor never
+    sees your password: you type it into BeatportDL, which keeps it in
+    tools\beatportdl\beatportdl-config.yml (readable text, so don't share that folder).
+ 3. Paste Beatport/Beatsource links (track, release, playlist, chart, label, artist)
+    and press Download all. Before each download TuneHarbor sets only the folder and
+    quality lines in that config file to what you picked in TuneHarbor.
+ Note: this was written from the project's documentation and could not be tried with a
+ real subscription. If it fails, the console shows the reason.
 
 RECORD POOLS: BPM SUPREME, DJCITY, BEATJUNKIES (need your own subscriptions)
  Installed from your fork github.com/RealHumanBeing123/RecordPoolDLfork, which adds a
