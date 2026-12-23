@@ -35,6 +35,13 @@ WHICH DOWNLOADER HANDLES WHAT
   BPM Supreme, DJCity, Beatjunkies
                Record pool downloader (your RecordPoolDLfork; uses Microsoft Edge)
   Amazon Music lucidadl (automatic; no Amazon login, but a one-time "set up" step)
+  Mixcloud, Audiomack, JioSaavn, Jamendo, Bilibili, HearThis.at, BandLab, ReverbNation,
+  Zing MP3, Ximalaya
+               yt-dlp (automatic; free content only, quality is what the site serves)
+  YouTube Music
+               gytmdl (tags, covers, lyrics; or plain yt-dlp)
+  NetEase, QQ Music, Kugou, Kuwo, JOOX, ccMixter
+               musicdl (playlist links only; free content only, no VIP accounts)
   Beatport, Beatsource
                BeatportDL (needs a Beatport/Beatsource streaming plan; one-time log in)
 For the three "opens app" tools TuneHarbor copies your queued links to the
@@ -90,6 +97,21 @@ AMAZON MUSIC WITH LUCIDADL
  Its settings are kept inside tools\lucidadl\data. Because it depends on a third-party
  site, it can stop working when that site changes; "Check for updates" and Install again
  usually fixes it. A browser window may briefly open if the site asks for a check.
+
+YOUTUBE MUSIC WITH GYTMDL
+ gytmdl (github.com/glomatico/gytmdl) downloads YouTube Music songs, albums and playlists
+ and tags them with the proper track numbers, square covers and lyrics. Install it in
+ Tools & updates (it also needs ffmpeg). 128 kbps (Opus or AAC) needs no account. For 256
+ kbps you need YouTube Premium: export your browser cookies in Netscape format as
+ cookies.txt and save it in tools\gytmdl. The file only stays on your PC. YouTube cookies
+ expire quickly, so export a fresh one when it stops working. Links from
+ music.youtube.com use gytmdl by default; you can switch the engine to yt-dlp.
+
+NETEASE, QQ, KUGOU, KUWO, JOOX, CCMIXTER WITH MUSICDL
+ These use your musicdl fork. Paste PLAYLIST links (Kugou links look like
+ .../special/single/NUMBER.html). Only what each site gives away for free is downloaded;
+ VIP-only songs fail. The services are Chinese-language and their web interfaces change
+ often, so expect breakage from time to time (Install again to update).
 
 BEATPORT AND BEATSOURCE WITH BEATPORTDL
  BeatportDL (github.com/unspok3n/beatportdl) downloads from your own Beatport or

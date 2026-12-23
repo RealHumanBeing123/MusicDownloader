@@ -35,7 +35,13 @@
     "tidal": "TIDALMusicClient",
     "qobuz": "QobuzMusicClient",
     "apple": "AppleMusicClient",
-    "audius": "AudiusMusicClient"
+    "audius": "AudiusMusicClient",
+    "netease": "NeteaseMusicClient",
+    "qq": "QQMusicClient",
+    "kugou": "KugouMusicClient",
+    "kuwo": "KuwoMusicClient",
+    "joox": "JooxMusicClient",
+    "ccmixter": "CCMixterMusicClient"
   },
   "note": "Installed from your fork (RealHumanBeing123/musicDLfork, with the Audius fix). Client names can be edited in tools/musicdl/tool.json."
 }

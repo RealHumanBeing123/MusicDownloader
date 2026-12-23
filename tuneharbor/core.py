@@ -117,6 +117,12 @@ DEFAULT_TOOLS: dict[str, dict] = {
             "qobuz": "QobuzMusicClient",
             "apple": "AppleMusicClient",
             "audius": "AudiusMusicClient",
+            "netease": "NeteaseMusicClient",
+            "qq": "QQMusicClient",
+            "kugou": "KugouMusicClient",
+            "kuwo": "KuwoMusicClient",
+            "joox": "JooxMusicClient",
+            "ccmixter": "CCMixterMusicClient",
         },
         "note": "Installed from your fork (RealHumanBeing123/musicDLfork, with the Audius fix). "
                 "Client names can be edited in tools/musicdl/tool.json.",
@@ -170,6 +176,20 @@ DEFAULT_TOOLS: dict[str, dict] = {
                 "the questions it asks (username, password, folder, quality) and close the window. "
                 "You type the password into BeatportDL itself; TuneHarbor never sees it. BeatportDL "
                 "keeps it in its own config file in this tool's folder.",
+    },
+    "gytmdl": {
+        "name": "gytmdl (YouTube Music)",
+        "used_for": "YouTube Music, with proper tags, covers and lyrics",
+        "repo": "glomatico/gytmdl",
+        "kind": "pip",
+        "pip_name": "gytmdl",
+        "pip_spec": "gytmdl",
+        "scripts": ["gytmdl"],
+        "exe_patterns": ["gytmdl.exe", "gytmdl"],
+        "note": "Works without an account for 128 kbps. For 256 kbps (needs YouTube Premium) put a "
+                "Netscape-format cookies.txt exported from your browser into this tool's folder "
+                "(tools\\gytmdl\\cookies.txt). The file stays on your PC; YouTube cookies expire fast, "
+                "so export it fresh.",
     },
     "recordpool-dl": {
         "name": "Record pool downloader",
@@ -264,6 +284,8 @@ def load_tools() -> dict[str, dict]:
                 pass
         if tid == "musicdl":
             _force_fork(merged, d, cfg_path)
+            # New built-in client names appear even in an older tool.json (your own edits still win).
+            merged["clients"] = {**d.get("clients", {}), **merged.get("clients", {})}
         merged["id"] = tid
         merged["dir"] = str(folder)
         tools[tid] = merged
@@ -346,6 +368,7 @@ class Service:
 
 
 SERVICES: dict[str, Service] = {s.id: s for s in [
+    Service("youtubemusic", "YouTube Music", ("music.youtube.com",), ("gytmdl", "yt-dlp")),
     Service("youtube", "YouTube", ("youtube.com", "youtu.be", "youtube-nocookie.com"), ("yt-dlp",)),
     Service("soundcloud", "SoundCloud", ("soundcloud.com", "snd.sc"), ("scdl", "yt-dlp", "musicdl")),
     Service("spotify", "Spotify", ("spotify.com", "spotify.link"), ("spotdl", "musicdl")),
@@ -359,6 +382,22 @@ SERVICES: dict[str, Service] = {s.id: s for s in [
             ("hiro", "apple-music-downloader", "musicdl")),
     Service("amazon", "Amazon Music", ("music.amazon.*",), ("lucidadl",)),
     Service("beatport", "Beatport / Beatsource", ("beatport.com", "beatsource.com"), ("beatportdl",)),
+    Service("netease", "NetEase Cloud Music", ("music.163.com", "163cn.tv"), ("musicdl",)),
+    Service("qq", "QQ Music", ("y.qq.com", "i.y.qq.com"), ("musicdl",)),
+    Service("kugou", "Kugou", ("kugou.com",), ("musicdl",)),
+    Service("kuwo", "Kuwo", ("kuwo.cn",), ("musicdl",)),
+    Service("joox", "JOOX", ("joox.com",), ("musicdl",)),
+    Service("ccmixter", "ccMixter", ("ccmixter.org",), ("musicdl",)),
+    Service("mixcloud", "Mixcloud", ("mixcloud.com",), ("yt-dlp",)),
+    Service("audiomack", "Audiomack", ("audiomack.com",), ("yt-dlp",)),
+    Service("jiosaavn", "JioSaavn", ("jiosaavn.com", "saavn.com"), ("yt-dlp",)),
+    Service("jamendo", "Jamendo", ("jamendo.com",), ("yt-dlp",)),
+    Service("bilibili", "Bilibili", ("bilibili.com", "b23.tv"), ("yt-dlp",)),
+    Service("hearthis", "HearThis.at", ("hearthis.at",), ("yt-dlp",)),
+    Service("bandlab", "BandLab", ("bandlab.com",), ("yt-dlp",)),
+    Service("reverbnation", "ReverbNation", ("reverbnation.com",), ("yt-dlp",)),
+    Service("zingmp3", "Zing MP3", ("zingmp3.vn",), ("yt-dlp",)),
+    Service("ximalaya", "Ximalaya", ("ximalaya.com",), ("yt-dlp",)),
     Service("bpmsupreme", "BPM Supreme", ("bpmsupreme.com",), ("recordpool-dl",)),
     Service("djcity", "DJCity", ("djcity.com",), ("recordpool-dl",)),
     Service("beatjunkies", "Beatjunkies", ("beatjunkies.com",), ("recordpool-dl",)),
@@ -377,6 +416,7 @@ ENGINE_LABELS = {
     "qobuz-downloader-x": "QobuzDownloaderX (opens app)",
     "lucidadl": "lucidadl",
     "beatportdl": "BeatportDL",
+    "gytmdl": "gytmdl (tagged)",
     "recordpool-dl": "Record pool downloader (Edge)",
 }
 GUI_ENGINES = {"deemix-remastered", "bandcamp-downloader", "qobuz-downloader-x"}
@@ -486,6 +526,13 @@ def qualities_for(engine: str, service: str) -> list[Q]:
     if engine == "recordpool-dl":
         return [("pages-1", "This page only"), ("pages-2", "2 pages"), ("pages-3", "3 pages"),
                 ("pages-5", "5 pages"), ("pages-10", "10 pages")]
+    if engine == "gytmdl":
+        return [
+            ("251", "Opus 128 kbps"),
+            ("140", "AAC 128 kbps (M4A)"),
+            ("774", "Opus 256 kbps (Premium + cookies.txt)"),
+            ("141", "AAC 256 kbps (Premium + cookies.txt)"),
+        ]
     if engine == "beatportdl":
         return [
             ("lossless", "Lossless – FLAC 44.1 kHz (Professional plan)"),
@@ -543,6 +590,9 @@ def quality_note(engine: str, service: str) -> str:
                     "one-time setup first (Tools tab → lucidadl → Open console (set up)). What you "
                     "get depends on what that service currently offers, and it can break when "
                     "lucida.to changes.",
+        "gytmdl": "Takes tags, square covers and lyrics from YouTube Music. 128 kbps needs no account; "
+                  "the 256 kbps options need YouTube Premium and a cookies.txt file in "
+                  "tools\\gytmdl (see the tool's note). Needs ffmpeg.",
         "beatportdl": "Needs a Beatport or Beatsource streaming plan; what you can pick depends on "
                       "the plan (FLAC and 256 kbps need Professional). Log in once (Tools tab → "
                       "BeatportDL → Open console (log in / set up)). Works with track, release, "
@@ -552,8 +602,9 @@ def quality_note(engine: str, service: str) -> str:
                          "releases...). The quality box is how many pages to go through; the file "
                          "format is whatever the pool serves. DJCity rates each track 4 stars "
                          "because it requires a rating before download. Needs your own subscription.",
-        "musicdl": "Experimental: musicdl mostly works from playlist/album links and its client names "
-                   "may differ between versions.",
+        "musicdl": "Experimental: for NetEase, QQ, Kugou, Kuwo, JOOX and ccMixter paste PLAYLIST "
+                   "links (Kugou: .../special/single/<id>.html). Only what each site gives for free "
+                   "is downloaded; VIP-only tracks fail. Client names may differ between versions.",
     }
     if engine in GUI_ENGINES:
         return ("This tool has no command line, so TuneHarbor opens its window and copies your "
@@ -733,6 +784,23 @@ def build_plan(item: Item, st: dict, tools: dict[str, dict], out_dir: str) -> Pl
         a = [str(exe), "run", url, "-o", out_dir, "--state", str(state), "--session", str(session),
              "--quality", qid]
         return Plan(a, str(state.parent), env)
+
+    if e == "gytmdl":
+        if not ff and not shutil.which("ffmpeg"):
+            raise ToolError("gytmdl needs ffmpeg (Tools tab → ffmpeg → Install).")
+        ffname = str(ff / ("ffmpeg.exe" if IS_WIN else "ffmpeg")) if ff else "ffmpeg"
+        tmp = Path(tool["dir"]) / "temp"
+        tmp.mkdir(parents=True, exist_ok=True)
+        a = [str(exe), "-o", out_dir, "--temp-path", str(tmp), "--ffmpeg-path", ffname,
+             "-i", qid, "--no-config-file"]
+        cookies = Path(tool["dir"]) / "cookies.txt"
+        if qid in ("141", "774") and not cookies.exists():
+            raise ToolError("This quality needs YouTube Premium: export your cookies as a "
+                            f"Netscape cookies.txt and save it as {cookies}")
+        if qid in ("141", "774"):
+            a += ["-c", str(cookies)]
+        a.append(url)
+        return Plan(a, out_dir, env)
 
     if e == "beatportdl":
         cfg = beatportdl_config(tool)

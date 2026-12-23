@@ -1,0 +1,16 @@
+{
+  "name": "gytmdl (YouTube Music)",
+  "used_for": "YouTube Music, with proper tags, covers and lyrics",
+  "repo": "glomatico/gytmdl",
+  "kind": "pip",
+  "pip_name": "gytmdl",
+  "pip_spec": "gytmdl",
+  "scripts": [
+    "gytmdl"
+  ],
+  "exe_patterns": [
+    "gytmdl.exe",
+    "gytmdl"
+  ],
+  "note": "Works without an account for 128 kbps. For 256 kbps (needs YouTube Premium) put a Netscape-format cookies.txt exported from your browser into this tool's folder (tools\\gytmdl\\cookies.txt). The file stays on your PC; YouTube cookies expire fast, so export it fresh."
+}
