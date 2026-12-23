@@ -1,12 +1,26 @@
 {
   "name": "musicdl",
   "used_for": "Audius and extra sources (experimental)",
-  "repo": "CharlesPikachu/musicdl",
+  "repo": "RealHumanBeing123/musicDLfork",
   "kind": "pip",
   "pip_name": "musicdl",
-  "pip_spec": "https://github.com/CharlesPikachu/musicdl/archive/refs/heads/master.zip",
+  "pip_spec": "https://github.com/RealHumanBeing123/musicDLfork/archive/refs/heads/main.zip",
+  "pip_steps": [
+    [
+      "uninstall",
+      "-y",
+      "musicdl"
+    ],
+    [
+      "install",
+      "--upgrade",
+      "--no-cache-dir",
+      "https://github.com/RealHumanBeing123/musicDLfork/archive/refs/heads/main.zip"
+    ]
+  ],
+  "expect_origin": "RealHumanBeing123/musicDLfork",
   "track": "commit",
-  "branch": "master",
+  "branch": "main",
   "scripts": [
     "musicdl"
   ],
@@ -23,5 +37,5 @@
     "apple": "AppleMusicClient",
     "audius": "AudiusMusicClient"
   },
-  "note": "Installed from the project's master branch (newer than PyPI). Client names can be edited in tools/musicdl/tool.json."
+  "note": "Installed from your fork (RealHumanBeing123/musicDLfork, with the Audius fix). Client names can be edited in tools/musicdl/tool.json."
 }

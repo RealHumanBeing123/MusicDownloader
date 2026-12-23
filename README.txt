@@ -1,76 +1,119 @@
-# 🎵 TuneHarbor
+TUNEHARBOR
+==========
+One window for your music downloaders. Paste links, put them in a queue, pick
+a quality, press "Download all".
 
-**One window for all your music downloaders.**
+HOW TO START
+1. Install Python 3.10+ from python.org if you don't have it
+   (tick "Add python.exe to PATH" in the installer).
+2. Double-click "Start TuneHarbor.bat". The first start takes about a minute
+   (it sets up a private "runtime" folder). After that it opens straight away.
+3. Open the "Tools & updates" tab and press "Install / update everything".
+   (If you skip this, TuneHarbor offers to install whatever a queued link needs.)
+4. Download tab: paste a link, press Enter, repeat. "Download all" runs the queue.
 
-TuneHarbor is a Windows desktop application that brings multiple music downloaders together in one convenient interface.
+You can move the whole folder anywhere; everything stays inside it:
 
-Paste links, add them to a queue, choose your preferred audio quality, and click **Download all**.
+  TuneHarbor\
+    Start TuneHarbor.bat
+    downloads\            default save folder (change it in the app)
+    tools\                one sub-folder per downloader (see below)
+    runtime\              TuneHarbor's own Python (created on first start)
+    settings.json         theme, save folder, options
 
-No need to manage multiple command-line tools or switch between different applications.
+WHICH DOWNLOADER HANDLES WHAT
+  YouTube      yt-dlp
+  SoundCloud   scdl  (or yt-dlp / musicdl - choose in the Downloader box)
+  Spotify      spotDL  (audio is matched from YouTube Music)
+  Tidal        tidal-dl  (first use: Tools tab > select it > "Open console (log in / set up)")
+  Bandcamp     yt-dlp  (or BandcampDownloader, which opens its own window)
+  Deezer       Deemix Remastered - opens its window (no command line exists)
+  Qobuz        QobuzDownloaderX - opens its window (no command line exists)
+  Apple Music  Hiro (standalone; needs an Apple Music subscription and a one-time sign-in)
+               or Apple Music Downloader (needs its own separate "wrapper" running)
+  Audius       musicdl - always YOUR fork (RealHumanBeing123/musicDLfork), see below
+  BPM Supreme  BPM Supreme downloader (your RecordPoolDLfork; uses Microsoft Edge)
+  Amazon Music lucidadl (automatic; no Amazon login, but a one-time "set up" step)
+For the three "opens app" tools TuneHarbor copies your queued links to the
+clipboard and starts the app; paste them there and choose quality/folder in it.
 
----
+QUALITY
+The Quality box only lists what the chosen downloader really supports:
+  scdl      whatever SoundCloud serves (about 128 kbps; 256 kbps AAC with Go+;
+            or the uploader's original file), plus Opus / MP3-only / FLAC-of-original
+  yt-dlp    best original, MP3 320/256/192/128, M4A, Opus, FLAC, WAV, and video
+  spotDL    MP3 (auto/320/256/192/128), M4A, Opus, FLAC, WAV - but the source is
+            about 128 kbps, so higher settings only re-encode
+  tidal-dl  Normal / High / HiFi / Master
+  lucidadl  best original (usually FLAC), FLAC, MP3 320/256/192, M4A 256, Opus, WAV
+            (what you actually get depends on what the service offers through lucida.to)
+  Hiro      ALAC lossless, Hi-Res lossless, Dolby Atmos, AC-3, AAC, Automatic
+  Apple Music Downloader   ALAC (192/96/48/44.1 kHz), Atmos, AAC, AAC-LC
+"FLAC"/"WAV" from a lossy source is just a bigger file, not better sound.
 
-## 🚀 Getting Started
+UPDATING OR SWAPPING A DOWNLOADER
+ - Tools & updates > "Check for updates" compares each tool with its newest
+   release. "Install / update" downloads it into its folder. The old copy goes
+   to tools\<name>\previous so you can roll back.
+ - To swap by hand: delete/replace the files in tools\<name>\ (for example drop a
+   new yt-dlp.exe in tools\yt-dlp\). TuneHarbor finds the program by file name.
+   Tools installed with pip (scdl, spotDL, tidal-dl, musicdl, Hiro, lucidadl) live in a "venv"
+   sub-folder; to swap one, delete that venv folder and press Install.
+ - Each folder has a tool.json. If a project renames its release files, edit
+   "asset_regex" there. For musicdl, "clients" maps each service to its client name.
 
-### 1. Install Python
+APPLE MUSIC WITH HIRO (one-time sign-in)
+ Hiro is a separate, self-contained Python tool (github.com/SyngUp/Hiro) - it is not
+ a "wrapper" for Apple Music Downloader, it replaces the need for one.
+ 1. Tools & updates > select Hiro > "Install / update selected".
+ 2. With Hiro still selected press "Open console (log in / set up)", type your Apple ID email,
+    then enter your password (and the 6-digit code Apple sends) in the console window.
+ 3. Paste an Apple Music link and press Download all.
+ The first sign-in registers this PC as a device on your Apple account, and accounts
+ have a limited number of device slots, so only do it once. Your sign-in lives in
+ tools\hiro\state (TuneHarbor never stores your password). If the session expires,
+ just press "Open console (log in / set up)" again.
+ If installing Hiro fails because your network blocks GitHub downloads, install Git for
+ Windows (git-scm.com) and press Install again.
 
-Install **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/).
+AMAZON MUSIC WITH LUCIDADL
+ lucidadl (github.com/Jude-A/lucidadl) fetches through the lucida.to website, so it
+ does NOT need your Amazon login. It does need a one-time setup:
+ 1. Tools & updates > select lucidadl > "Install / update selected".
+ 2. With lucidadl selected press "Open console (log in / set up)" and let it finish.
+    (If you skip this, TuneHarbor offers to do it the first time you queue an Amazon link.)
+ 3. Paste a music.amazon.* link (track, album or playlist) and press Download all.
+ Its settings are kept inside tools\lucidadl\data. Because it depends on a third-party
+ site, it can stop working when that site changes; "Check for updates" and Install again
+ usually fixes it. A browser window may briefly open if the site asks for a check.
 
-> [!IMPORTANT]
-> During installation, make sure to check **"Add python.exe to PATH"**.
+BPM SUPREME (needs your own subscription)
+ Installed from your fork github.com/RealHumanBeing123/RecordPoolDLfork, which adds a
+ prompt-free command, "bpmsupreme-dl". It drives Microsoft Edge (already on Windows)
+ with its own profile in tools\recordpool-dl\profile, so your normal Edge is untouched.
+ 1. Tools & updates > select "BPM Supreme downloader" > Install / update selected.
+ 2. Press "Open console (log in / set up)": an Edge window opens. Log in to BPM Supreme,
+    then close that window. (The first run also downloads Edge's driver automatically.)
+ 3. On the BPM Supreme website filter the list how you like (genre, new releases, a
+    crate...), paste that page's link, choose how many pages (Quality box), Download all.
+ Files go to TuneHarbor's output folder. BPM Supreme chooses the file format.
+ It depends on BPM Supreme's page layout, which the original author said may be outdated;
+ if it finds no tracks, the page selectors in the fork (bpmdl/cli.py) need updating.
 
-### 2. Launch TuneHarbor
+YOUR AUDIUS FORK
+ musicdl (used for Audius) is installed only from your fork,
+ github.com/RealHumanBeing123/musicDLfork (main branch). Install first removes any
+ musicdl already in the tool's private environment, installs the fork's zip, then
+ checks pip's record of where it came from and refuses if it is not your fork.
+ Update checks also look at your fork's latest commit. If an older tool.json still points
+ at the original project, TuneHarbor rewrites it to your fork when it starts; press
+ Install once to replace the old copy.
 
-Double-click:
-
-`Start TuneHarbor.bat`
-
-On the first launch, TuneHarbor automatically creates a private Python environment inside its `runtime` folder.
-
-The initial setup takes approximately one minute. Subsequent launches are much faster.
-
-### 3. Install the Downloaders
-
-1. Open the **Tools & updates** tab.
-2. Click **Install / update everything**.
-3. TuneHarbor will download and configure the supported downloader tools.
-
-> [!TIP]
-> You can skip this step if you prefer. TuneHarbor will offer to install the required downloader when you add a link that needs it.
-
-### 4. Download Music
-
-1. Open the **Download** tab.
-2. Paste a music link.
-3. Press **Enter** to add it to the queue.
-4. Repeat for additional links.
-5. Select your preferred downloader and audio quality.
-6. Click **Download all**.
-
-TuneHarbor will process the queued downloads.
-
----
-
-## 📁 Portable Installation
-
-TuneHarbor keeps its runtime, settings, downloaded tools, and music files within its own directory.
-
-You can move the entire folder to another location without reinstalling everything.
-
-### Folder Structure
-
-```text
-TuneHarbor/
-│
-├── Start TuneHarbor.bat
-│
-├── downloads/
-│   └── Default music download location
-│
-├── tools/
-│   └── Individual downloader installations
-│
-├── runtime/
-│   └── Private Python environment
-│
-└── settings.
+GOOD TO KNOW
+ - musicdl is marked experimental because link support varies by source.
+ - The tidal-dl project's own page now points Windows users elsewhere; if it stops
+   working with Tidal, swap it for a newer tool the same way.
+ - Cookies / tokens (Settings tab) are optional: browser cookies for yt-dlp,
+   a SoundCloud auth token for scdl.
+ - TuneHarbor only launches the downloaders; use them for content you have the
+   right to download, with your own accounts, and follow each service's terms.

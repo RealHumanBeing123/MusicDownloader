@@ -94,12 +94,19 @@ DEFAULT_TOOLS: dict[str, dict] = {
     "musicdl": {
         "name": "musicdl",
         "used_for": "Audius and extra sources (experimental)",
-        "repo": "CharlesPikachu/musicdl",
+        "repo": "RealHumanBeing123/musicDLfork",
         "kind": "pip",
         "pip_name": "musicdl",
-        "pip_spec": "https://github.com/CharlesPikachu/musicdl/archive/refs/heads/master.zip",
+        "pip_spec": "https://github.com/RealHumanBeing123/musicDLfork/archive/refs/heads/main.zip",
+        # Remove any musicdl (e.g. the original one from PyPI) first, then install YOUR fork.
+        "pip_steps": [
+            ["uninstall", "-y", "musicdl"],
+            ["install", "--upgrade", "--no-cache-dir",
+             "https://github.com/RealHumanBeing123/musicDLfork/archive/refs/heads/main.zip"],
+        ],
+        "expect_origin": "RealHumanBeing123/musicDLfork",
         "track": "commit",
-        "branch": "master",
+        "branch": "main",
         "scripts": ["musicdl"],
         "exe_patterns": ["musicdl.exe", "musicdl"],
         "clients": {
@@ -111,17 +118,80 @@ DEFAULT_TOOLS: dict[str, dict] = {
             "apple": "AppleMusicClient",
             "audius": "AudiusMusicClient",
         },
-        "note": "Installed from the project's master branch (newer than PyPI). "
+        "note": "Installed from your fork (RealHumanBeing123/musicDLfork, with the Audius fix). "
                 "Client names can be edited in tools/musicdl/tool.json.",
+    },
+    "hiro": {
+        "name": "Hiro",
+        "used_for": "Apple Music (standalone, no wrapper needed)",
+        "repo": "SyngUp/Hiro",
+        "kind": "pip",
+        "pip_name": "hiro",
+        "pip_spec": "git+https://github.com/SyngUp/Hiro.git",
+        "pip_steps": [
+            ["install", "--upgrade", "https://github.com/SyngUp/Kotone/archive/HEAD.zip"],
+            ["install", "--upgrade", "--no-deps", "https://github.com/SyngUp/Hiro/archive/HEAD.zip"],
+            ["install", "--upgrade", "cryptography>=41.0", "httpx[http2]>=0.27", "loguru>=0.7"],
+        ],
+        "pip_fallback_steps": [["install", "--upgrade", "git+https://github.com/SyngUp/Hiro.git"]],
+        "track": "commit",
+        "branch": "HEAD",
+        "scripts": ["hiro"],
+        "exe_patterns": ["hiro.exe", "hiro"],
+        "login": True,
+        "note": "Needs an Apple Music subscription. Sign in once: select Hiro and press "
+                "'Open console (log in)'. Signing in registers this PC as a device on your "
+                "Apple account (accounts have a limited number of device slots).",
+    },
+    "lucidadl": {
+        "name": "lucidadl",
+        "used_for": "Amazon Music (no Amazon login needed)",
+        "repo": "Jude-A/lucidadl",
+        "kind": "pip",
+        "pip_name": "lucidadl",
+        "pip_spec": "lucidadl",
+        "scripts": ["lucida", "lucidadl"],
+        "exe_patterns": ["lucida.exe", "lucidadl.exe", "lucida"],
+        "setup": True,
+        "note": "Works through the lucida.to website, so no Amazon login is needed. Run the "
+                "one-time setup first: select lucidadl and press 'Open console (set up)'. "
+                "It can break when lucida.to changes; updating the tool usually fixes it.",
+    },
+    "recordpool-dl": {
+        "name": "BPM Supreme downloader",
+        "used_for": "BPM Supreme (your RecordPoolDLfork; uses Microsoft Edge)",
+        "repo": "RealHumanBeing123/RecordPoolDLfork",
+        "kind": "pip",
+        "pip_name": "recordpool-dl",
+        "pip_spec": "https://github.com/RealHumanBeing123/RecordPoolDLfork/archive/refs/heads/main.zip",
+        "pip_steps": [
+            ["install", "--upgrade", "--no-deps", "--no-cache-dir",
+             "https://github.com/RealHumanBeing123/RecordPoolDLfork/archive/refs/heads/main.zip"],
+            ["install", "--upgrade", "selenium>=4.10"],
+        ],
+        "pip_fallback_steps": [
+            ["install", "--upgrade", "--no-deps", "git+https://github.com/RealHumanBeing123/RecordPoolDLfork.git"],
+            ["install", "--upgrade", "selenium>=4.10"],
+        ],
+        "expect_origin": "RealHumanBeing123/RecordPoolDLfork",
+        "track": "commit",
+        "branch": "main",
+        "scripts": ["bpmsupreme-dl"],
+        "exe_patterns": ["bpmsupreme-dl.exe", "bpmsupreme-dl"],
+        "console_args": ["login", "--profile", "{profile}"],
+        "note": "Needs your own BPM Supreme subscription and Microsoft Edge (already on Windows). "
+                "Log in once: select this tool and press 'Open console (log in / set up)'; an Edge "
+                "window opens, log in, then close it. The first run also downloads Edge's driver.",
     },
     "apple-music-downloader": {
         "name": "Apple Music Downloader",
-        "used_for": "Apple Music (needs its 'wrapper' running)",
+        "used_for": "Apple Music (alternative; needs its separate 'wrapper')",
         "repo": "zhaarey/apple-music-downloader",
         "kind": "exe",
         "exe_patterns": ["amdl_windows_amd64.exe", "amdl*.exe", "apple-music-downloader*.exe"],
         "asset_regex": r"^amdl_windows_amd64\.exe$",
-        "note": "Run it once to create config.yaml, set lite-server (and media-user-token) there.",
+        "note": "Needs the project's own 'wrapper' running (a separate tool, not Hiro). "
+                "Hiro is the easier Apple Music option. Run once to create config.yaml.",
     },
     "deemix-remastered": {
         "name": "Deemix Remastered",
@@ -177,10 +247,47 @@ def load_tools() -> dict[str, dict]:
                 cfg_path.write_text(json.dumps(d, indent=2), encoding="utf-8")
             except OSError:
                 pass
+        if tid == "musicdl":
+            _force_fork(merged, d, cfg_path)
         merged["id"] = tid
         merged["dir"] = str(folder)
         tools[tid] = merged
     return tools
+
+
+def _force_fork(merged: dict, defaults: dict, cfg_path: Path) -> None:
+    """If an old tool.json still points musicdl at the original project, switch to the fork."""
+    want = defaults["expect_origin"].lower()
+    spec = str(merged.get("pip_spec", "")).lower()
+    steps = json.dumps(merged.get("pip_steps", "")).lower()
+    if merged.get("repo", "").lower() == want and want in spec and (want in steps or not steps.strip('"')):
+        return
+    for k in ("repo", "pip_spec", "pip_steps", "expect_origin", "track", "branch", "note"):
+        merged[k] = defaults[k]
+    try:
+        cfg_path.write_text(json.dumps({**json.loads(cfg_path.read_text(encoding="utf-8")),
+                                        **{k: defaults[k] for k in ("repo", "pip_spec", "pip_steps",
+                                           "expect_origin", "track", "branch", "note")}}, indent=2),
+                            encoding="utf-8")
+    except Exception:
+        pass
+
+
+def installed_origin(tool: dict) -> str:
+    """Where the pip package inside this tool's venv was installed from (URL), or ''."""
+    vpy = _venv_bin(tool) / ("python.exe" if IS_WIN else "python")
+    if not vpy.exists():
+        return ""
+    code = ("import importlib.metadata as m,sys\n"
+            "try:\n d=m.distribution(sys.argv[1]);t=d.read_text('direct_url.json') or ''\n"
+            "except Exception: t=''\n"
+            "print(t)")
+    try:
+        r = subprocess.run([str(vpy), "-I", "-c", code, tool.get("pip_name", "")],
+                           capture_output=True, text=True, timeout=60)
+        return json.loads(r.stdout.strip() or "{}").get("url", "")
+    except Exception:
+        return ""
 
 
 # --------------------------------------------------------------------------
@@ -234,7 +341,9 @@ SERVICES: dict[str, Service] = {s.id: s for s in [
     Service("qobuz", "Qobuz", ("qobuz.com",), ("qobuz-downloader-x", "musicdl")),
     Service("audius", "Audius", ("audius.co",), ("musicdl",)),
     Service("apple", "Apple Music", ("music.apple.com", "itunes.apple.com"),
-            ("apple-music-downloader", "musicdl")),
+            ("hiro", "apple-music-downloader", "musicdl")),
+    Service("amazon", "Amazon Music", ("music.amazon.*",), ("lucidadl",)),
+    Service("bpmsupreme", "BPM Supreme", ("bpmsupreme.com",), ("recordpool-dl",)),
 ]}
 
 ENGINE_LABELS = {
@@ -243,10 +352,13 @@ ENGINE_LABELS = {
     "spotdl": "spotDL",
     "tidal-dl": "tidal-dl",
     "musicdl": "musicdl (experimental)",
+    "hiro": "Hiro",
     "apple-music-downloader": "Apple Music Downloader",
     "deemix-remastered": "Deemix Remastered (opens app)",
     "bandcamp-downloader": "BandcampDownloader (opens app)",
     "qobuz-downloader-x": "QobuzDownloaderX (opens app)",
+    "lucidadl": "lucidadl",
+    "recordpool-dl": "BPM Supreme downloader (Edge)",
 }
 GUI_ENGINES = {"deemix-remastered", "bandcamp-downloader", "qobuz-downloader-x"}
 # Engines that need ffmpeg to be present
@@ -260,7 +372,10 @@ def detect_service(url: str) -> Optional[str]:
         return None
     for sid, svc in SERVICES.items():
         for d in svc.domains:
-            if host == d or host.endswith("." + d):
+            if d.endswith(".*"):                      # e.g. music.amazon.* (any country)
+                if host.startswith(d[:-1]):
+                    return sid
+            elif host == d or host.endswith("." + d):
                 return sid
     return None
 
@@ -328,6 +443,15 @@ def qualities_for(engine: str, service: str) -> list[Q]:
             ("High", "High – AAC 320 kbps"),
             ("Normal", "Normal – AAC 96 kbps"),
         ]
+    if engine == "hiro":
+        return [
+            ("alac", "ALAC lossless (default)"),
+            ("hi-res", "Hi-Res lossless"),
+            ("atmos", "Dolby Atmos"),
+            ("ac3", "AC-3 (Dolby Digital)"),
+            ("aac", "AAC"),
+            ("auto", "Automatic – best the track offers"),
+        ]
     if engine == "apple-music-downloader":
         return [
             ("alac", "ALAC lossless – up to 192 kHz"),
@@ -340,6 +464,20 @@ def qualities_for(engine: str, service: str) -> list[Q]:
         ]
     if engine == "musicdl":
         return [("best", "Whatever musicdl picks for this source")]
+    if engine == "recordpool-dl":
+        return [("pages-1", "This page only"), ("pages-2", "2 pages"), ("pages-3", "3 pages"),
+                ("pages-5", "5 pages"), ("pages-10", "10 pages")]
+    if engine == "lucidadl":
+        return [
+            ("original", "Best available – original file (usually FLAC)"),
+            ("flac", "FLAC"),
+            ("mp3-320", "MP3 320 kbps"),
+            ("mp3-256", "MP3 256 kbps"),
+            ("mp3-192", "MP3 192 kbps"),
+            ("m4a", "M4A (AAC) 256 kbps"),
+            ("opus", "Opus"),
+            ("wav", "WAV"),
+        ]
     if engine == "deemix-remastered":
         return [("app", "Choose in the app (MP3 128 / 320, FLAC)")]
     if engine == "bandcamp-downloader":
@@ -371,8 +509,18 @@ def quality_note(engine: str, service: str) -> str:
         "yt-dlp": "Quality is whatever the site offers; the MP3/FLAC options re-encode it. "
                   "Bandcamp's free streams are MP3 128 kbps.",
         "tidal-dl": "Needs a paid Tidal plan and a one-time login (Tools tab → Open console).",
-        "apple-music-downloader": "Needs an Apple Music subscription and the project's 'wrapper' "
-                                  "running (see its README).",
+        "hiro": "Needs an Apple Music subscription. Sign in once (Tools tab → Hiro → Open console "
+                "(log in)). Works on its own, with no wrapper.",
+        "apple-music-downloader": "Needs an Apple Music subscription and the project's separate "
+                                  "'wrapper' running. Hiro is the easier option.",
+        "lucidadl": "No Amazon login needed: lucidadl fetches through the lucida.to website. Do the "
+                    "one-time setup first (Tools tab → lucidadl → Open console (set up)). What you "
+                    "get depends on what that service currently offers, and it can break when "
+                    "lucida.to changes.",
+        "recordpool-dl": "Opens Microsoft Edge with its own profile (so you log in once) and downloads "
+                         "the files on the BPM Supreme list page you paste (a filtered list, new "
+                         "releases, a crate...). The quality box is how many pages to go through; "
+                         "file format is whatever BPM Supreme serves. Needs your own subscription.",
         "musicdl": "Experimental: musicdl mostly works from playlist/album links and its client names "
                    "may differ between versions.",
     }
@@ -547,6 +695,38 @@ def build_plan(item: Item, st: dict, tools: dict[str, dict], out_dir: str) -> Pl
         a = [str(exe), "-o", out_dir, "-q", qid, "-l", url]
         return Plan(a, out_dir, env)
 
+    if e == "hiro":
+        state, session = hiro_state_dir(tool), hiro_state_dir(tool) / "session.json"
+        if not session.exists():
+            raise ToolError("Hiro isn't signed in yet: Tools tab → select Hiro → 'Open console (log in)'.")
+        a = [str(exe), "run", url, "-o", out_dir, "--state", str(state), "--session", str(session),
+             "--quality", qid]
+        return Plan(a, str(state.parent), env)
+
+    if e == "recordpool-dl":
+        prof = bpm_profile_dir(tool)
+        if not prof.exists():
+            raise ToolError("Not logged in to BPM Supreme yet: Tools tab → select 'BPM Supreme "
+                            "downloader' → 'Open console (log in / set up)', log in, close the window.")
+        pages = qid.split("-")[1] if qid.startswith("pages-") else "1"
+        a = [str(exe), "download", url, "--out", out_dir, "--profile", str(prof), "--pages", pages]
+        return Plan(a, out_dir, env)
+
+    if e == "lucidadl":
+        sub = lucida_kind(url)
+        a = [str(exe), sub, url, "-s", "amazon", "-o", out_dir]
+        if qid in ("flac", "wav", "opus"):
+            a += ["--to", qid]
+        elif qid.startswith("mp3-"):
+            a += ["--to", "mp3", "--bitrate", qid.split("-")[1] + "k"]
+        elif qid == "m4a":
+            a += ["--to", "m4a", "--bitrate", "256k"]
+        else:
+            a += ["--keep-original"]
+        env["LUCIDADL_HOME"] = str(lucida_home(tool))
+        env["LUCIDADL_MUSIC"] = out_dir
+        return Plan(a, out_dir, env)
+
     if e == "apple-music-downloader":
         _patch_amdl_config(Path(tool["dir"]), out_dir)
         a = [str(exe)]
@@ -601,6 +781,88 @@ def _patch_amdl_config(tool_dir: Path, out_dir: str) -> None:
         if not bak.exists():
             shutil.copy2(cfg, bak)
         cfg.write_text(new, encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
+# lucidadl (Amazon Music)
+# --------------------------------------------------------------------------
+def lucida_kind(url: str) -> str:
+    """Which lucida sub-command fits an Amazon Music link: track, album or playlist."""
+    u = urlparse(url)
+    path = u.path.lower()
+    if "playlist" in path:
+        return "playlist"
+    if "trackasin=" in u.query.lower() or "/tracks/" in path:
+        return "track"
+    return "album"
+
+
+def bpm_profile_dir(tool: dict) -> Path:
+    return Path(tool["dir"]) / "profile"
+
+
+def console_cmdline(tool: dict) -> str | None:
+    """Command line for tools whose 'Open console' runs the program with fixed arguments."""
+    args = tool.get("console_args")
+    exe = find_executable(tool)
+    if not args or exe is None:
+        return None
+    prof = bpm_profile_dir(tool)
+    parts = [a.replace("{profile}", str(prof)) for a in args]
+    return " ".join(['"' + str(exe) + '"'] + ['"' + p + '"' if (" " in p or "\\" in p) else p for p in parts])
+
+
+def lucida_home(tool: dict) -> Path:
+    return Path(tool["dir"]) / "data"
+
+
+def lucida_setup_done(tool: dict) -> bool:
+    return (Path(tool["dir"]) / "setup_done.txt").exists()
+
+
+def lucida_setup_cmdline(tool: dict) -> str:
+    """Console command for the one-time 'lucida setup' (the marker file is written on success)."""
+    exe = find_executable(tool)
+    if exe is None:
+        raise ToolError("lucidadl isn't installed yet (Tools tab → Install).")
+    home = lucida_home(tool)
+    home.mkdir(parents=True, exist_ok=True)
+    marker = Path(tool["dir"]) / "setup_done.txt"
+    if IS_WIN:
+        return (f'set "LUCIDADL_HOME={home}" && "{exe}" setup && echo done> "{marker}"')
+    return f'LUCIDADL_HOME="{home}" "{exe}" setup && echo done > "{marker}"'
+
+
+# --------------------------------------------------------------------------
+# Hiro sign-in
+# --------------------------------------------------------------------------
+def hiro_state_dir(tool: dict) -> Path:
+    return Path(tool["dir"]) / "state"
+
+
+def hiro_signed_in(tool: dict) -> bool:
+    return (hiro_state_dir(tool) / "session.json").exists()
+
+
+def hiro_login_cmdline(tool: dict, email: str) -> str:
+    """Command line for a console window that signs in to Apple Music with Hiro.
+
+    'device new' registers a device slot on the Apple account, so it only runs
+    when this tool folder has no device identity yet.
+    """
+    exe = find_executable(tool)
+    if exe is None:
+        raise ToolError("Hiro isn't installed yet (Tools tab → Install).")
+    state = hiro_state_dir(tool)
+    state.mkdir(parents=True, exist_ok=True)
+    has_identity = any(f.is_file() and f.name.lower() not in ("session.json", "store.json")
+                       for f in state.rglob("*"))
+    q = lambda x: '"' + str(x) + '"'
+    steps = []
+    if not has_identity:
+        steps.append(f"{q(exe)} device new --username {q(email)} --state {q(state)}")
+    steps.append(f"{q(exe)} login --email {q(email)} --state {q(state)}")
+    return " && ".join(steps)
 
 
 # --------------------------------------------------------------------------
@@ -779,10 +1041,30 @@ def install_or_update(tool: dict, log: Callable[[str], None],
             if _run_quiet(py + ["-m", "venv", str(vdir)], log) != 0:
                 raise ToolError("Could not create the Python environment.")
         vpy = str(_venv_bin(tool) / ("python.exe" if IS_WIN else "python"))
-        rc = _run_quiet([vpy, "-m", "pip", "install", "--upgrade", "--disable-pip-version-check",
-                         tool["pip_spec"]], log)
-        if rc != 0:
+        pip = [vpy, "-m", "pip", "--disable-pip-version-check"]
+
+        def run_steps(steps: list) -> bool:
+            return all(_run_quiet(pip + list(st), log) == 0 for st in steps)
+
+        steps = tool.get("pip_steps") or [["install", "--upgrade", tool["pip_spec"]]]
+        ok = run_steps(steps)
+        if not ok and tool.get("pip_fallback_steps"):
+            if shutil.which("git"):
+                log("First method failed; trying again through git…")
+                ok = run_steps(tool["pip_fallback_steps"])
+            else:
+                raise ToolError("pip could not download this tool (see the log). If your network "
+                                "blocks GitHub downloads, install Git for Windows and try again.",
+                                "https://git-scm.com/download/win")
+        if not ok:
             raise ToolError("pip could not install this tool (see the log).")
+        want = tool.get("expect_origin")
+        if want:
+            origin = installed_origin(tool)
+            if want.lower() not in origin.lower():
+                raise ToolError(f"{tool['name']} was installed from '{origin or 'unknown'}', not from "
+                                f"{want}. Nothing was changed on your fork; try Install again.")
+            log(f"Verified: installed from github.com/{want}")
         if tool.get("track") == "commit":
             version = latest_version(tool)
         else:

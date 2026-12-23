@@ -1,0 +1,19 @@
+{
+  "name": "lucidadl",
+  "used_for": "Amazon Music (no Amazon login needed)",
+  "repo": "Jude-A/lucidadl",
+  "kind": "pip",
+  "pip_name": "lucidadl",
+  "pip_spec": "lucidadl",
+  "scripts": [
+    "lucida",
+    "lucidadl"
+  ],
+  "exe_patterns": [
+    "lucida.exe",
+    "lucidadl.exe",
+    "lucida"
+  ],
+  "setup": true,
+  "note": "Works through the lucida.to website, so no Amazon login is needed. Run the one-time setup first: select lucidadl and press 'Open console (set up)'. It can break when lucida.to changes; updating the tool usually fixes it."
+}

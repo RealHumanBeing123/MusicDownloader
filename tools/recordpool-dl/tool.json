@@ -1,0 +1,51 @@
+{
+  "name": "BPM Supreme downloader",
+  "used_for": "BPM Supreme (your RecordPoolDLfork; uses Microsoft Edge)",
+  "repo": "RealHumanBeing123/RecordPoolDLfork",
+  "kind": "pip",
+  "pip_name": "recordpool-dl",
+  "pip_spec": "https://github.com/RealHumanBeing123/RecordPoolDLfork/archive/refs/heads/main.zip",
+  "pip_steps": [
+    [
+      "install",
+      "--upgrade",
+      "--no-deps",
+      "--no-cache-dir",
+      "https://github.com/RealHumanBeing123/RecordPoolDLfork/archive/refs/heads/main.zip"
+    ],
+    [
+      "install",
+      "--upgrade",
+      "selenium>=4.10"
+    ]
+  ],
+  "pip_fallback_steps": [
+    [
+      "install",
+      "--upgrade",
+      "--no-deps",
+      "git+https://github.com/RealHumanBeing123/RecordPoolDLfork.git"
+    ],
+    [
+      "install",
+      "--upgrade",
+      "selenium>=4.10"
+    ]
+  ],
+  "expect_origin": "RealHumanBeing123/RecordPoolDLfork",
+  "track": "commit",
+  "branch": "main",
+  "scripts": [
+    "bpmsupreme-dl"
+  ],
+  "exe_patterns": [
+    "bpmsupreme-dl.exe",
+    "bpmsupreme-dl"
+  ],
+  "console_args": [
+    "login",
+    "--profile",
+    "{profile}"
+  ],
+  "note": "Needs your own BPM Supreme subscription and Microsoft Edge (already on Windows). Log in once: select this tool and press 'Open console (log in / set up)'; an Edge window opens, log in, then close it. The first run also downloads Edge's driver."
+}

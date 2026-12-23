@@ -1,0 +1,46 @@
+{
+  "name": "Hiro",
+  "used_for": "Apple Music (standalone, no wrapper needed)",
+  "repo": "SyngUp/Hiro",
+  "kind": "pip",
+  "pip_name": "hiro",
+  "pip_spec": "git+https://github.com/SyngUp/Hiro.git",
+  "pip_steps": [
+    [
+      "install",
+      "--upgrade",
+      "https://github.com/SyngUp/Kotone/archive/HEAD.zip"
+    ],
+    [
+      "install",
+      "--upgrade",
+      "--no-deps",
+      "https://github.com/SyngUp/Hiro/archive/HEAD.zip"
+    ],
+    [
+      "install",
+      "--upgrade",
+      "cryptography>=41.0",
+      "httpx[http2]>=0.27",
+      "loguru>=0.7"
+    ]
+  ],
+  "pip_fallback_steps": [
+    [
+      "install",
+      "--upgrade",
+      "git+https://github.com/SyngUp/Hiro.git"
+    ]
+  ],
+  "track": "commit",
+  "branch": "HEAD",
+  "scripts": [
+    "hiro"
+  ],
+  "exe_patterns": [
+    "hiro.exe",
+    "hiro"
+  ],
+  "login": true,
+  "note": "Needs an Apple Music subscription. Sign in once: select Hiro and press 'Open console (log in)'. Signing in registers this PC as a device on your Apple account (accounts have a limited number of device slots)."
+}

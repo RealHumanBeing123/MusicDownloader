@@ -1,0 +1,15 @@
+# local state created when the app runs
+runtime/
+settings.json
+__pycache__/
+*.pyc
+downloads/*
+!downloads/.gitkeep
+tools/*/venv/
+tools/*/previous/
+tools/*/state/
+tools/*/profile/
+tools/*/data/
+tools/*/version.txt
+tools/*/setup_done.txt
+tools/ffmpeg/bin/

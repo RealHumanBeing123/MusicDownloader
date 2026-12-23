@@ -11,7 +11,7 @@ from PySide6.QtCore import QObject, QThread, Qt, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout, QGridLayout,
-    QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit,
+    QHBoxLayout, QHeaderView, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit,
     QProgressBar, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget, QToolButton,
     QVBoxLayout, QWidget,
 )
@@ -422,7 +422,7 @@ class MainWindow(QMainWindow):
         r2 = QHBoxLayout()
         for text, fn in (("Open tools folder", lambda: self.open_path(str(core.TOOLS_DIR))),
                          ("Open selected folder", self.open_selected_folder),
-                         ("Open console (log in)", self.open_console),
+                         ("Open console (log in / set up)", self.open_console),
                          ("Project page", self.open_repo)):
             b = QPushButton(text)
             b.clicked.connect(fn)
@@ -704,6 +704,25 @@ class MainWindow(QMainWindow):
             self.status_lbl.setText("Nothing to download – add some links first.")
             return
         self.on_out_changed()
+        if any(self.items[r].engine == "hiro" for r in rows) and self.tool_ready("hiro") \
+                and not core.hiro_signed_in(self.tools["hiro"]):
+            ans = QMessageBox.question(
+                self, "Sign in to Apple Music",
+                "Hiro isn't signed in yet. Sign in now? (A console window will open; "
+                "press Download all again when you're done.)")
+            if ans == QMessageBox.Yes:
+                self.hiro_sign_in("hiro")
+            return
+        if any(self.items[r].engine == "lucidadl" for r in rows) and self.tool_ready("lucidadl") \
+                and not core.lucida_setup_done(self.tools["lucidadl"]):
+            ans = QMessageBox.question(
+                self, "One-time setup for lucidadl",
+                "lucidadl hasn't been set up yet (it installs the browser access it needs, once).\n\n"
+                "Yes = open the setup console now (press Download all again afterwards).\n"
+                "No = try the download anyway.")
+            if ans == QMessageBox.Yes:
+                self.lucida_setup("lucidadl")
+                return
         needed: list[str] = []
         for r in rows:
             e = self.items[r].engine
@@ -879,15 +898,79 @@ class MainWindow(QMainWindow):
         tid = self.selected_tool()
         if not tid:
             return
+        if self.tools[tid].get("login"):
+            self.hiro_sign_in(tid)
+            return
+        if self.tools[tid].get("setup"):
+            self.lucida_setup(tid)
+            return
         exe = core.find_executable(self.tools[tid])
         if exe is None:
             QMessageBox.information(self, "Not installed", "Install this tool first.")
+            return
+        cmdline = core.console_cmdline(self.tools[tid])
+        if cmdline:
+            if core.IS_WIN:
+                subprocess.Popen(f'cmd /k "{cmdline}"', cwd=str(exe.parent),
+                                 creationflags=subprocess.CREATE_NEW_CONSOLE)
+                self.status_lbl.setText("Log in in the window that opened, close it, then press Download all.")
+            else:
+                QMessageBox.information(self, "Console", f"Run in a terminal:\n{cmdline}")
             return
         if core.IS_WIN:
             subprocess.Popen(["cmd", "/k", str(exe)], cwd=str(exe.parent),
                              creationflags=subprocess.CREATE_NEW_CONSOLE)
         else:
             QMessageBox.information(self, "Console", f"Run in a terminal:\n{exe}")
+
+    def lucida_setup(self, tid: str = "lucidadl") -> bool:
+        """Open a console that runs lucidadl's one-time 'lucida setup'."""
+        tool = self.tools[tid]
+        try:
+            cmdline = core.lucida_setup_cmdline(tool)
+        except ToolError as e:
+            QMessageBox.warning(self, "Set up lucidadl", str(e))
+            return False
+        if core.IS_WIN:
+            subprocess.Popen(f'cmd /k "{cmdline}"', cwd=str(Path(tool["dir"])),
+                             creationflags=subprocess.CREATE_NEW_CONSOLE)
+            self.status_lbl.setText("Finish the setup in the console window, then press Download all.")
+        else:
+            QMessageBox.information(self, "Set up lucidadl", f"Run in a terminal:\n{cmdline}")
+        return True
+
+    def hiro_sign_in(self, tid: str = "hiro") -> bool:
+        """Open a console where the user signs in to Apple Music through Hiro."""
+        tool = self.tools[tid]
+        if core.find_executable(tool) is None:
+            QMessageBox.information(self, "Not installed",
+                                    "Install Hiro first (select it, then 'Install / update selected').")
+            return False
+        first_time = not core.hiro_signed_in(tool)
+        email, ok = QInputDialog.getText(
+            self, "Sign in to Apple Music",
+            "Apple ID email.\n\nA console window opens where you type your password and, if asked, "
+            "the 6-digit code Apple sends to your other device. Your password is never stored by "
+            "TuneHarbor.\n\nThe first sign-in registers this PC as a device on your Apple account "
+            "(accounts have a limited number of device slots), so you only need to do it once.",
+            QLineEdit.Normal, self.settings.get("hiro_email", ""))
+        email = email.strip()
+        if not ok or not email:
+            return False
+        self.settings["hiro_email"] = email
+        core.save_settings(self.settings)
+        try:
+            cmdline = core.hiro_login_cmdline(tool, email)
+        except ToolError as e:
+            QMessageBox.warning(self, "Sign in", str(e))
+            return False
+        if core.IS_WIN:
+            subprocess.Popen(f'cmd /k "{cmdline}"', cwd=str(Path(tool["dir"])),
+                             creationflags=subprocess.CREATE_NEW_CONSOLE)
+            self.status_lbl.setText("Finish signing in in the console window, then press Download all.")
+        else:
+            QMessageBox.information(self, "Sign in", f"Run in a terminal:\n{cmdline}")
+        return True
 
     # ---- Settings ----------------------------------------------------------
     def on_settings_changed(self, *_a) -> None:
