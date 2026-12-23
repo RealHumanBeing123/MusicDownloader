@@ -98,7 +98,13 @@ RECORD POOLS: BPM SUPREME, DJCITY, BEATJUNKIES (need your own subscriptions)
  3. On the pool's website filter the list how you like (genre, new releases, a crate...),
     paste that page's link, choose how many pages (Quality box), Download all.
  Files go to TuneHarbor's output folder; the pool chooses the file format.
+ DJCity: paste a single record page (www.djcity.com/records/...) or a list of records.
  DJCity requires a rating before it lets you download, so each track gets 4 stars.
+ If Edge says it "failed to start / crashed": close every Edge window this tool opened
+ (including the login window) and try again; the tool also closes its own leftovers and
+ retries once. After an update to the fork, press "Install / update selected" again.
+ If nothing is found it saves the page it saw as _<pool>_debug_page.html in the output
+ folder, which is what's needed to fix the selectors.
  These sites' page layouts may have changed since the original author wrote the code
  (untested against the live sites); if it finds no tracks, the selectors in the fork
  (bpmdl/pools.py) need updating.
