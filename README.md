@@ -47,7 +47,7 @@ TuneHarbor/
 | Qobuz | [QobuzDownloaderX](https://github.com/ImAiiR/QobuzDownloaderX) | Opens its own window, login required |
 | Apple Music | [Hiro](https://github.com/SyngUp/Hiro) | Standalone, no wrapper needed; one-time sign-in via **Open console (log in / set up)**. [Apple Music Downloader](https://github.com/zhaarey/apple-music-downloader) is still available (needs its own wrapper) |
 | Amazon Music | [lucidadl](https://github.com/Jude-A/lucidadl) | No Amazon login (works through lucida.to); one-time setup via **Open console (log in / set up)** |
-| BPM Supreme | [RecordPoolDLfork](https://github.com/RealHumanBeing123/RecordPoolDLfork) | My fork of recordpool-dl; uses Microsoft Edge with its own profile; needs a BPM Supreme subscription and a one-time login |
+| BPM Supreme, DJCity, Beatjunkies | [RecordPoolDLfork](https://github.com/RealHumanBeing123/RecordPoolDLfork) | My fork of recordpool-dl; uses Microsoft Edge with its own profile; needs your own subscriptions and a one-time login (**Open console (log in / set up)**) |
 | Audius | [musicdl](https://github.com/RealHumanBeing123/musicDLfork) | Experimental; always installed from my own fork (checked after install) |
 
 For **Deemix Remastered**, **QobuzDownloaderX**, and **BandcampDownloader**, TuneHarbor copies queued links to your clipboard and launches the application. Paste the links there and select quality and save folder in that application.
@@ -65,7 +65,7 @@ The **Quality** box lists only settings supported by the selected downloader.
 | Apple Music (Hiro) | ALAC, Hi-Res, Atmos, AC-3, AAC, Automatic |
 | Apple Music Downloader | ALAC 192/96/48/44.1 kHz, Atmos, AAC, AAC-LC |
 | lucidadl (Amazon) | Original (usually FLAC), FLAC, MP3 320/256/192, M4A, Opus, WAV |
-| BPM Supreme | Number of pages to download; BPM Supreme chooses the file format |
+| Record pools | Number of pages to download; the pool chooses the file format |
 
 > [!IMPORTANT]
 > Converting lossy audio to FLAC or WAV does **not** restore lost quality. It usually only produces a larger file. spotDL matches audio from YouTube Music; selecting a higher bitrate may simply re-encode the source.
@@ -81,13 +81,13 @@ The **Quality** box lists only settings supported by the selected downloader.
 ### Replace a downloader manually
 
 - Replace files in `tools/<name>/`. For example, place a new `yt-dlp.exe` in `tools/yt-dlp/`. TuneHarbor recognizes the executable filename.
-- The pip-installed tools (**scdl**, **spotDL**, **tidal-dl**, **musicdl**, **Hiro**, **lucidadl**, **BPM Supreme downloader**) use a `venv` subfolder. Delete that folder and click **Install** to recreate it.
+- The pip-installed tools (**scdl**, **spotDL**, **tidal-dl**, **musicdl**, **Hiro**, **lucidadl**, **Record pool downloader**) use a `venv` subfolder. Delete that folder and click **Install** to recreate it.
 - Each tool directory contains `tool.json`. If release filenames change, adjust `asset_regex`. For musicdl, the `clients` mapping assigns services to client names.
 
 ## 🧪 Notes and limitations
 
 - **musicdl** installs from my fork's `main` branch rather than PyPI (the install is verified to come from the fork). Its source support varies, so it is considered experimental.
-- **BPM Supreme** depends on the website's page layout and is untested against the live site; if it reports no tracks, the selectors in the fork's `bpmdl/cli.py` may need updating.
+- **BPM Supreme, DJCity and Beatjunkies** depend on each website's page layout and are untested against the live sites; if one reports no tracks, the selectors in the fork's `bpmdl/pools.py` may need updating. DJCity requires a rating before download, so tracks are rated 4 stars.
 - **lucidadl** relies on a third-party website (lucida.to) and can break when it changes.
 - The **tidal-dl** project directs Windows users elsewhere. If it stops working with Tidal, it can be replaced like other downloaders.
 - In **Settings**, optional authentication includes browser cookies for **yt-dlp** and a SoundCloud token for **scdl**.

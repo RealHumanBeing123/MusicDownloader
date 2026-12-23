@@ -1,6 +1,6 @@
 {
-  "name": "BPM Supreme downloader",
-  "used_for": "BPM Supreme (your RecordPoolDLfork; uses Microsoft Edge)",
+  "name": "Record pool downloader",
+  "used_for": "BPM Supreme, DJCity, Beatjunkies (your RecordPoolDLfork; uses Microsoft Edge)",
   "repo": "RealHumanBeing123/RecordPoolDLfork",
   "kind": "pip",
   "pip_name": "recordpool-dl",
@@ -47,5 +47,5 @@
     "--profile",
     "{profile}"
   ],
-  "note": "Needs your own BPM Supreme subscription and Microsoft Edge (already on Windows). Log in once: select this tool and press 'Open console (log in / set up)'; an Edge window opens, log in, then close it. The first run also downloads Edge's driver."
+  "note": "Needs your own BPM Supreme / DJCity / Beatjunkies subscription and Microsoft Edge (already on Windows). Log in once: select this tool and press 'Open console (log in / set up)'; Edge opens one tab per pool, log in, then close it. The first run also downloads Edge's driver."
 }

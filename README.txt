@@ -32,7 +32,8 @@ WHICH DOWNLOADER HANDLES WHAT
   Apple Music  Hiro (standalone; needs an Apple Music subscription and a one-time sign-in)
                or Apple Music Downloader (needs its own separate "wrapper" running)
   Audius       musicdl - always YOUR fork (RealHumanBeing123/musicDLfork), see below
-  BPM Supreme  BPM Supreme downloader (your RecordPoolDLfork; uses Microsoft Edge)
+  BPM Supreme, DJCity, Beatjunkies
+               Record pool downloader (your RecordPoolDLfork; uses Microsoft Edge)
   Amazon Music lucidadl (automatic; no Amazon login, but a one-time "set up" step)
 For the three "opens app" tools TuneHarbor copies your queued links to the
 clipboard and starts the app; paste them there and choose quality/folder in it.
@@ -87,18 +88,20 @@ AMAZON MUSIC WITH LUCIDADL
  site, it can stop working when that site changes; "Check for updates" and Install again
  usually fixes it. A browser window may briefly open if the site asks for a check.
 
-BPM SUPREME (needs your own subscription)
+RECORD POOLS: BPM SUPREME, DJCITY, BEATJUNKIES (need your own subscriptions)
  Installed from your fork github.com/RealHumanBeing123/RecordPoolDLfork, which adds a
  prompt-free command, "bpmsupreme-dl". It drives Microsoft Edge (already on Windows)
  with its own profile in tools\recordpool-dl\profile, so your normal Edge is untouched.
- 1. Tools & updates > select "BPM Supreme downloader" > Install / update selected.
- 2. Press "Open console (log in / set up)": an Edge window opens. Log in to BPM Supreme,
-    then close that window. (The first run also downloads Edge's driver automatically.)
- 3. On the BPM Supreme website filter the list how you like (genre, new releases, a
-    crate...), paste that page's link, choose how many pages (Quality box), Download all.
- Files go to TuneHarbor's output folder. BPM Supreme chooses the file format.
- It depends on BPM Supreme's page layout, which the original author said may be outdated;
- if it finds no tracks, the page selectors in the fork (bpmdl/cli.py) need updating.
+ 1. Tools & updates > select "Record pool downloader" > Install / update selected.
+ 2. Press "Open console (log in / set up)": Edge opens one tab per pool. Log in to the
+    pools you use, then close that window. (The first run also downloads Edge's driver.)
+ 3. On the pool's website filter the list how you like (genre, new releases, a crate...),
+    paste that page's link, choose how many pages (Quality box), Download all.
+ Files go to TuneHarbor's output folder; the pool chooses the file format.
+ DJCity requires a rating before it lets you download, so each track gets 4 stars.
+ These sites' page layouts may have changed since the original author wrote the code
+ (untested against the live sites); if it finds no tracks, the selectors in the fork
+ (bpmdl/pools.py) need updating.
 
 YOUR AUDIUS FORK
  musicdl (used for Audius) is installed only from your fork,

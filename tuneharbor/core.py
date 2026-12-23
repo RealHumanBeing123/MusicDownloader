@@ -158,8 +158,8 @@ DEFAULT_TOOLS: dict[str, dict] = {
                 "It can break when lucida.to changes; updating the tool usually fixes it.",
     },
     "recordpool-dl": {
-        "name": "BPM Supreme downloader",
-        "used_for": "BPM Supreme (your RecordPoolDLfork; uses Microsoft Edge)",
+        "name": "Record pool downloader",
+        "used_for": "BPM Supreme, DJCity, Beatjunkies (your RecordPoolDLfork; uses Microsoft Edge)",
         "repo": "RealHumanBeing123/RecordPoolDLfork",
         "kind": "pip",
         "pip_name": "recordpool-dl",
@@ -179,9 +179,10 @@ DEFAULT_TOOLS: dict[str, dict] = {
         "scripts": ["bpmsupreme-dl"],
         "exe_patterns": ["bpmsupreme-dl.exe", "bpmsupreme-dl"],
         "console_args": ["login", "--profile", "{profile}"],
-        "note": "Needs your own BPM Supreme subscription and Microsoft Edge (already on Windows). "
-                "Log in once: select this tool and press 'Open console (log in / set up)'; an Edge "
-                "window opens, log in, then close it. The first run also downloads Edge's driver.",
+        "note": "Needs your own BPM Supreme / DJCity / Beatjunkies subscription and Microsoft Edge "
+                "(already on Windows). Log in once: select this tool and press 'Open console (log in / "
+                "set up)'; Edge opens one tab per pool, log in, then close it. The first run also "
+                "downloads Edge's driver.",
     },
     "apple-music-downloader": {
         "name": "Apple Music Downloader",
@@ -344,6 +345,8 @@ SERVICES: dict[str, Service] = {s.id: s for s in [
             ("hiro", "apple-music-downloader", "musicdl")),
     Service("amazon", "Amazon Music", ("music.amazon.*",), ("lucidadl",)),
     Service("bpmsupreme", "BPM Supreme", ("bpmsupreme.com",), ("recordpool-dl",)),
+    Service("djcity", "DJCity", ("djcity.com",), ("recordpool-dl",)),
+    Service("beatjunkies", "Beatjunkies", ("beatjunkies.com",), ("recordpool-dl",)),
 ]}
 
 ENGINE_LABELS = {
@@ -358,7 +361,7 @@ ENGINE_LABELS = {
     "bandcamp-downloader": "BandcampDownloader (opens app)",
     "qobuz-downloader-x": "QobuzDownloaderX (opens app)",
     "lucidadl": "lucidadl",
-    "recordpool-dl": "BPM Supreme downloader (Edge)",
+    "recordpool-dl": "Record pool downloader (Edge)",
 }
 GUI_ENGINES = {"deemix-remastered", "bandcamp-downloader", "qobuz-downloader-x"}
 # Engines that need ffmpeg to be present
@@ -518,9 +521,10 @@ def quality_note(engine: str, service: str) -> str:
                     "get depends on what that service currently offers, and it can break when "
                     "lucida.to changes.",
         "recordpool-dl": "Opens Microsoft Edge with its own profile (so you log in once) and downloads "
-                         "the files on the BPM Supreme list page you paste (a filtered list, new "
-                         "releases, a crate...). The quality box is how many pages to go through; "
-                         "file format is whatever BPM Supreme serves. Needs your own subscription.",
+                         "the files on the record pool list page you paste (a filtered list, new "
+                         "releases...). The quality box is how many pages to go through; the file "
+                         "format is whatever the pool serves. DJCity rates each track 4 stars "
+                         "because it requires a rating before download. Needs your own subscription.",
         "musicdl": "Experimental: musicdl mostly works from playlist/album links and its client names "
                    "may differ between versions.",
     }
@@ -706,7 +710,7 @@ def build_plan(item: Item, st: dict, tools: dict[str, dict], out_dir: str) -> Pl
     if e == "recordpool-dl":
         prof = bpm_profile_dir(tool)
         if not prof.exists():
-            raise ToolError("Not logged in to BPM Supreme yet: Tools tab → select 'BPM Supreme "
+            raise ToolError("Not logged in to the record pool yet: Tools tab → select 'Record pool "
                             "downloader' → 'Open console (log in / set up)', log in, close the window.")
         pages = qid.split("-")[1] if qid.startswith("pages-") else "1"
         a = [str(exe), "download", url, "--out", out_dir, "--profile", str(prof), "--pages", pages]
